@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zidane, Bandung</title>
+<meta name="description" content="Zidane, mahasiswa Teknologi Pangan Unpas yang jalanin Pusat Jajanan Aa Jidun dan bikin aplikasinya sendiri.">
+<meta name="theme-color" content="#F3F2EE">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#F3F2EE;color:#151514;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px 110px}
+
+/* hero collage */
+.hero{position:relative;height:270px;margin:0 -18px}
+.blob{position:absolute;right:-30px;top:120px;width:150px;height:150px;border-radius:50%;background:#2F6B4F}
+.shot{position:absolute;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(20,20,18,.13)}
+.shot img{border-radius:9px}
+.s1{width:265px;right:-10px;top:22px;-webkit-transform:rotate(4deg);transform:rotate(4deg)}
+.s2{width:230px;left:120px;top:108px;-webkit-transform:rotate(-3deg);transform:rotate(-3deg)}
+.pola{position:absolute;left:16px;top:40px;width:150px;background:#fff;border-radius:14px;padding:8px 8px 10px;box-shadow:0 10px 30px rgba(20,20,18,.16);-webkit-transform:rotate(-6deg);transform:rotate(-6deg)}
+.pola .pic{height:120px;border-radius:9px;background:#DCDAD3;position:relative;overflow:hidden}
+.pola .pic i{position:absolute;left:50%;top:26px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#C6C3BA}
+.pola .pic b{position:absolute;left:50%;top:76px;width:90px;height:70px;margin-left:-45px;border-radius:45px 45px 0 0;background:#C6C3BA}
+.pola p{font-weight:600;font-size:14px;margin-top:7px;padding-left:2px}
+
+.status{display:inline-block;background:#fff;border-radius:10px;padding:6px 12px;font-size:14px;margin-top:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2F6B4F;margin-right:8px;vertical-align:1px}
+h1{font-size:64px;line-height:1;font-weight:700;letter-spacing:-2.5px;margin-top:14px}
+.role{font-size:20px;font-weight:500;letter-spacing:-.3px;margin-top:10px}
+.lead{font-size:17px;color:#66655F;margin-top:8px;line-height:1.45}
+
+.acts{margin-top:22px;overflow:hidden}
+.act{float:left;width:48.5%;background:#fff;border-radius:16px;padding:16px 16px 14px}
+.act+.act{margin-left:3%}
+.act svg{display:block;margin-bottom:14px}
+.act b{display:block;font-size:17px;font-weight:600;letter-spacing:-.2px}
+.soc{margin-top:12px}
+.soc a{display:inline-block;width:44px;height:44px;border-radius:12px;background:#151514;text-align:center;padding-top:12px;margin-right:6px}
+.cl{clear:both}
+
+.h2{font-size:17px;color:#7B7A73;font-weight:500;margin:56px 0 14px}
+.card{display:block;background:#fff;border-radius:20px;overflow:hidden;margin-bottom:14px}
+.vis{position:relative;height:210px;background:#ECEAE4;overflow:hidden}
+.vis img{position:absolute;left:18px;right:18px;top:22px;width:auto;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.txt{padding:16px 18px 20px}
+.kind{font-size:13px;color:#8C8B84;font-weight:500}
+.txt h3{font-size:21px;font-weight:600;letter-spacing:-.4px;margin-top:2px}
+.txt p{color:#5E5D57;margin-top:6px;font-size:16px}
+.vis img.port{left:50%;right:auto;width:62%;margin-left:-31%;border-radius:6px}
+.vis img.award{left:50%;right:auto;top:14px;width:162px;margin-left:-81px;border-radius:10px}
+.badge{display:inline-block;margin-top:12px;background:#E7F0EA;color:#2F6B4F;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;line-height:1.35}
+.note{position:absolute;right:12px;bottom:9px;font-size:11px;color:#9C9A92}
+
+.phone{position:absolute;left:50%;top:22px;width:196px;margin-left:-98px;height:220px;border-radius:24px;background:#151514;padding:6px}
+.scr{background:#fff;border-radius:19px;height:100%;overflow:hidden;position:relative}
+.ph-top{background:#2F6B4F;color:#fff;padding:10px 10px 8px;font-size:11px;overflow:hidden}
+.ph-top i{float:right;font-style:normal;opacity:.8}
+.ph-row{padding:6px 10px;border-bottom:1px solid #EEEDE8;font-size:9.5px;white-space:nowrap;overflow:hidden}
+.ph-row span{font-weight:600}
+.ph-row em{float:right;font-style:normal;color:#7B7A73}
+.ph-tab{position:absolute;left:0;right:0;bottom:22px;border-top:1px solid #EEEDE8;padding:6px 4px;font-size:9px;color:#9C9A92;text-align:center}
+.ph-tab span{display:inline-block;width:24%}
+.ph-tab .on{color:#2F6B4F;font-weight:700}
+
+.chat{position:absolute;left:22px;right:22px;top:26px}
+.bub{background:#DCF3D9;border-radius:14px 14px 14px 4px;padding:10px 12px 18px;font-size:13px;line-height:1.45;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.bub u{text-decoration:none;background:#fff;border-radius:4px;padding:0 4px}
+.tm{position:absolute;right:10px;bottom:4px;font-size:10px;color:#7B8F78}
+.pick{margin-top:12px}
+.pick span{display:inline-block;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;margin-right:4px;color:#5E5D57}
+.pick .on{background:#151514;color:#fff}
+
+.track{position:absolute;left:40px;right:40px;top:20px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.tk-h{font-size:12px;overflow:hidden;margin-bottom:6px}
+.tk-h i{float:right;font-style:normal;color:#8C8B84}
+.tk-s{font-size:12.5px;padding:5px 0 5px 22px;position:relative;color:#9C9A92}
+.tk-s span{position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;border:2px solid #CFCDC5}
+.tk-s.done{color:#151514}
+.tk-s.done span{background:#2F6B4F;border-color:#2F6B4F}
+.tk-s.now{color:#151514;font-weight:600}
+.tk-s.now span{border-color:#2F6B4F}
+
+.list{background:#fff;border-radius:20px;overflow:hidden}
+.list a{display:block;padding:17px 44px 17px 18px;border-top:1px solid #EEEDE8;font-size:17px;font-weight:500;position:relative}
+.list a:first-child{border-top:0}
+.list a i{position:absolute;right:18px;top:16px;font-style:normal;color:#A9A79F}
+.sub{color:#7B7A73;margin:-6px 0 14px;font-size:15px}
+footer{margin-top:40px;font-size:13px;color:#9C9A92}
+
+.fab{position:fixed;right:16px;bottom:18px;background:#151514;color:#fff;border-radius:999px;padding:10px 10px 10px 18px;font-weight:600;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.fab span{display:inline-block;width:34px;height:34px;border-radius:50%;background:#2F6B4F;text-align:center;padding-top:7px;margin-left:10px;vertical-align:middle}
+
+/* v4: one system */
+.top{margin-top:28px;height:82px}
+.ava{float:left;width:76px;height:76px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.top .status{float:left;margin:22px 0 0 12px}
+.status{display:inline-block;background:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;margin-top:0}
+h1{margin-top:22px}
+.btns{margin-top:22px}
+.btn{float:left;height:48px;line-height:48px;padding:0 20px;border-radius:14px;background:#fff;font-weight:600;font-size:16px;margin-right:8px}
+.btn.dark{background:#151514;color:#fff}
+.gh{float:left;width:48px;height:48px;border-radius:14px;background:#fff;text-align:center;padding-top:14px}
+.gh svg path{fill:#151514}
+.h2{margin:52px 0 14px}
+.vis{height:220px;background:#ECEAE4}
+.obj{position:absolute;left:50%;top:24px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(20,20,18,.10)}
+.obj img{position:static;display:block;width:100%;border-radius:0;box-shadow:none}
+.w300{width:300px;margin-left:-150px}
+.w230{width:230px;margin-left:-115px}
+.w172{width:172px;margin-left:-86px}
+.w196{width:196px;margin-left:-98px}
+.phone{background:#151514;border-radius:24px;padding:6px;height:230px;top:24px;overflow:hidden}
+.chat{padding:14px;right:auto}
+.chat .bub{box-shadow:none}
+.track{right:auto;padding:12px 14px}
+.kind{font-size:13px}
+.aw{margin-top:14px;padding-top:12px;border-top:1px solid #EEEDE8;position:relative;padding-left:40px;min-height:40px}
+.aw .md{position:absolute;left:0;top:13px;width:28px;height:28px;border-radius:50%;background:#C98A55;color:#fff;font-size:14px;font-weight:700;text-align:center;line-height:28px}
+.aw b{display:block;font-size:15px;font-weight:600}
+.aw i{display:block;font-style:normal;font-size:13.5px;color:#7B7A73}
+
+/* v5 */
+.nav{margin-top:18px;overflow:hidden}
+.nav a{float:left;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#5E5D57;margin-right:6px;background:#E9E7E1}
+.nav a.on{background:#151514;color:#fff}
+.top{margin-top:24px}
+.ava{-o-object-fit:cover;object-fit:cover}
+.h1s{font-size:40px;letter-spacing:-1.4px;line-height:1.05}
+.h1m{font-size:34px;letter-spacing:-1px;line-height:1.1}
+.big{margin-top:26px;border-radius:20px;overflow:hidden;background:#ddd;height:300px;background-size:cover;background-position:30% 40%}
+.cap{font-size:13px;color:#8C8B84;margin-top:8px}
+.facts{margin-top:18px;overflow:hidden}
+.fact{float:left;width:31.3%;background:#fff;border-radius:16px;padding:14px 12px;min-height:118px}
+.fact+.fact{margin-left:3%}
+.fact b{display:block;font-size:24px;font-weight:700;letter-spacing:-.6px;line-height:1.1}
+.fact span{display:block;font-size:13px;color:#6E6D66;margin-top:6px;line-height:1.3}
+.gal{height:220px;overflow:hidden;background:#ECEAE4;padding:10px}
+.gal div{background-size:cover;background-position:center;border-radius:10px}
+.g1{float:left;width:62%;height:200px}
+.g2,.g3{float:right;width:36%;height:96px}
+.g3{margin-top:8px}
+.try{display:inline-block;margin-top:14px;background:#151514;color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px}
+.more{display:inline-block;margin-top:12px;color:#2F6B4F;font-weight:600;font-size:15px}
+.pts{margin-top:10px}
+.pts li{list-style:none;position:relative;padding:3px 0 3px 18px;color:#3F3E3A;font-size:15px}
+.pts li:before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:#2F6B4F}
+.lab{font-size:12px;font-weight:700;letter-spacing:.4px;color:#8C8B84;text-transform:uppercase;margin-top:14px}
+.shot2{position:absolute;left:50%;top:22px;width:190px;margin-left:-95px;border-radius:22px;background:#151514;padding:6px;height:240px;overflow:hidden}
+.shot2 img{border-radius:17px;width:100%}
+.box{background:#fff;border-radius:20px;padding:6px 18px}
+.row{padding:14px 0;border-top:1px solid #EEEDE8;overflow:hidden}
+.row:first-child{border-top:0}
+.row .n{float:left;width:30px;height:30px;border-radius:50%;background:#E7F0EA;color:#2F6B4F;font-weight:700;text-align:center;line-height:30px;font-size:14px}
+.row .t{margin-left:44px}
+.row .t b{display:block;font-size:16px;font-weight:600}
+.row .t span{display:block;font-size:14.5px;color:#6E6D66;margin-top:1px}
+.tl{background:#fff;border-radius:20px;padding:8px 18px}
+.tli{position:relative;padding:14px 0 14px 74px;border-top:1px solid #EEEDE8}
+.tli:first-child{border-top:0}
+.tli i{position:absolute;left:0;top:15px;font-style:normal;font-size:13px;font-weight:700;color:#2F6B4F;width:64px}
+.tli b{display:block;font-size:16px;font-weight:600}
+.tli span{display:block;font-size:14.5px;color:#6E6D66;margin-top:2px}
+.award2{background:#fff;border-radius:20px;overflow:hidden}
+.award2 .pic{float:left;width:118px;height:132px;background-size:cover;background-position:center top}
+.award2 .tx{margin-left:118px;padding:14px 16px}
+.award2 .tx b{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.award2 .tx span{display:block;font-size:14px;color:#6E6D66;margin-top:4px}
+.pill2{display:inline-block;background:#E7F0EA;color:#2F6B4F;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;margin-top:8px}
+.ext{margin-top:10px;background:#fff;border-radius:20px;padding:16px 18px}
+.ext b{display:block;font-size:16px;font-weight:600}
+.ext span{display:block;font-size:14.5px;color:#6E6D66;margin-top:2px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a class="on" href="index.html">Tentang</a><a class="" href="aplikasi.html">Jasa aplikasi</a><a class="" href="prestasi.html">Prestasi</a><div class="cl"></div></div>
+<div class="top"><img class="ava" src="img/ava3.jpg" alt="Foto Zidane"><span class="status"><span class="dot"></span>Mahasiswa Teknologi Pangan, Unpas</span><div class="cl"></div></div>
+<h1>Zidane</h1>
+<div class="role">Jalanin usaha makanan, bikin aplikasinya sendiri</div>
+<p class="lead">Aku pegang Pusat Jajanan Aa Jidun di Pasirkoja, Bandung. Biar lapaknya tetap jalan waktu aku kuliah, aku bikin aplikasinya sendiri.</p>
+<div class="btns"><a class="btn dark" href="#kerja">Lihat usahaku</a><a class="btn" href="#ngobrol">Ajak ngobrol</a><a class="gh" href="https://github.com/zidaneaf2" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#151514" d="M12 .5C5.7.5.5 5.7.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg></a><div class="cl"></div></div>
+<div class="big" style="background-image:url(img/zidane-lapak.jpg)"></div><div class="cap">Di lapak Pusat Jajanan Aa Jidun, Pasirkoja</div>
+<div class="facts"><div class="fact"><b>100+</b><span>penitip pernah gabung di lapak</span></div><div class="fact"><b>Juara 3</b><span>Peserta Terbaik YES Jawa Barat 2025</span></div><div class="fact"><b>Tiap hari</b><span>lapak dicatat lewat aplikasiku</span></div><div class="cl"></div></div>
+<div class="h2" id="kerja">Yang aku kerjakan</div><div class="card"><div class="gal"><div class="g1" style="background-image:url(img/lapak-buah.jpg)"></div><div class="g2" style="background-image:url(img/lapak-kue.jpg)"></div><div class="g3" style="background-image:url(img/lapak-minum.jpg)"></div></div><div class="txt"><div class="kind">Usaha sekarang</div><h3>Pusat Jajanan Aa Jidun</h3><p>Lapak titip jual makanan rumahan. Lebih dari 100 penitip pernah gabung, dan sekarang sudah ada cabang.</p></div></div><div class="card"><div class="gal"><div class="g1" style="background-image:url(img/kono-zidane.jpg)"></div><div class="g2" style="background-image:url(img/kono-varian.jpg)"></div><div class="g3" style="background-image:url(img/kono-irisan.jpg)"></div></div><div class="txt"><div class="kind">Usaha sebelumnya</div><h3>Kono Bandung</h3><p>Usaha pastry dan bakery pertamaku: mochi, milk bun, sampai cheesecuit. Penjualannya bagus dan sempat dibina Cempor Dispora Kota Bandung. Sekarang Kono sudah selesai, dan pengalamannya aku bawa ke Pusat Jajanan Aa Jidun.</p><div class="aw"><span class="md">3</span><b>Juara 3 Peserta Terbaik Jawa Barat</b><i>Youth Entrepreneur Scholarship, Des 2025</i></div></div></div><div class="card"><div class="vis"><div class="shot2 fr"><img src="img/chatdosen-asli.jpg" alt="Tampilan asli aplikasi Chat Dosen"></div></div><div class="txt"><div class="kind">Aplikasi</div><h3>Lapak Utama dan Chat Dosen</h3><p>Aplikasi yang aku bikin sendiri dan dipakai beneran: satu buat lapak, satu buat teman sekelas.</p><a class="more" href="aplikasi.html">Lihat jasa aplikasi &rarr;</a></div></div><div class="card"><div class="vis"><div class="obj w230 fr"><img src="img/brandbook.jpg" alt="Halaman brand book Jidun"></div></div><div class="txt"><div class="kind">Branding</div><h3>Brand Jidun</h3><p>Brand book untuk semua usaha Jidun, plus pitch deck buat calon cabang dan mitra.</p></div></div>
+<div class="h2">Lihat juga</div>
+<a class="ext" href="aplikasi.html" style="display:block"><b>Jasa aplikasi usaha &rarr;</b><span>Contoh aplikasi yang sudah jalan dan cara pesannya</span></a>
+<a class="ext" href="prestasi.html" style="display:block"><b>Prestasi dan perjalanan &rarr;</b><span>Penghargaan, pembinaan, dan cerita usahaku</span></a>
+<div class="h2" id="ngobrol">Ngobrol</div><p class="sub">Pilih topiknya, WhatsApp kebuka dengan pesan yang tinggal kamu isi.</p>
+<div class="list"><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20ngobrol%20soal%20aplikasi%20untuk%20usaha%20saya.%0A%0ANama%3A%0AUsaha%3A%0AYang%20mau%20dirapikan%3A%0ABisa%20ngobrol%20kapan%3A">Mau dibikinin aplikasi usaha<i>&#8599;</i></a><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20tertarik%20gabung%20di%20Pusat%20Jajanan%20Aa%20Jidun.%0A%0ANama%3A%0ATitip%20jualan%20/%20buka%20cabang%3A%0AProduk%20atau%20lokasi%3A">Mau titip jualan atau buka cabang<i>&#8599;</i></a><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20ada%20tawaran%20kerja%20sama.%0A%0ANama%20atau%20instansi%3A%0ADetailnya%3A">Ada tawaran kerja sama<i>&#8599;</i></a><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20salam%20kenal.%20Saya%20">Sekadar kenalan<i>&#8599;</i></a><a href="mailto:zidane@jidun.id">Kirim email ke zidane@jidun.id<i>&#8599;</i></a></div>
+<footer>Zidane &middot; Bandung &middot; 2026</footer>
+</div>
+<a class="fab" href="https://wa.me/62882000600012?text=Halo%20Zidane">Chat Zidane<span><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span></a>
+</body></html>
