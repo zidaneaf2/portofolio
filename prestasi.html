@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id" class="nojs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prestasi, Muhammad Zidane Arif Farhan</title>
 <meta name="description" content="Muhammad Zidane Arif Farhan, mahasiswa Teknologi Pangan Unpas, Juara 3 Peserta Terbaik YES Jawa Barat 2025.">
@@ -39,7 +39,9 @@ img{display:block;max-width:100%}
 @keyframes naik{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @-webkit-keyframes muncul{from{opacity:0;-webkit-transform:translateY(24px)}to{opacity:1;-webkit-transform:none}}
 @keyframes muncul{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.nm,.pp{-webkit-animation:none;animation:none}}
+@-webkit-keyframes hurf{from{opacity:0;-webkit-transform:translateY(420px)}to{opacity:1;-webkit-transform:none}}
+@keyframes hurf{from{opacity:0;transform:translateY(420px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lt,.pp,.mq span,.rv{-webkit-animation:none!important;animation:none!important;opacity:1!important;-webkit-transform:none!important;transform:none!important}}
 /* panel gelap */
 .dark{background:#1C1A18;color:#F2ECE0;padding:34px 0 40px}
 .dark h1{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.3px}
@@ -78,6 +80,7 @@ img{display:block;max-width:100%}
 .ph{display:inline-block;vertical-align:top;width:44%;max-width:210px;margin:0 2%;background:#1C1A18;border-radius:30px;padding:7px;box-shadow:0 14px 30px rgba(28,26,24,.18)}
 .ph img{width:100%;border-radius:23px}
 .ph.one{width:52%;max-width:230px}
+.pkgv{background:#D65C34;padding:30px 22px 22px;font-size:0}.pkgv span{display:inline-block;background:#F2ECE0;color:#1C1A18;border-radius:999px;padding:9px 15px;margin:0 8px 10px 0;font-size:15px;font-weight:800}
 .brandimg{background:#EDE5D6;padding:24px 24px 0;height:300px;overflow:hidden}
 .brandimg img{width:100%;max-width:420px;margin:0 auto;border-radius:16px 16px 0 0;box-shadow:0 14px 30px rgba(28,26,24,.14)}
 /* prestasi */
@@ -120,17 +123,83 @@ footer{margin-top:56px;padding:26px 0 90px;border-top:1px solid #DED6C8;color:#6
   .g1{height:300px}.g2,.g3{height:146px}
   .hi{font-size:15px}
 }
+
+/* interaktif */
+.btn,.cta,.chip,.list a,.sw{-webkit-transition:-webkit-transform .15s;transition:transform .15s}
+.btn:active,.cta:active,.chip:active,.list a:active{-webkit-transform:scale(.96);transform:scale(.96)}
+.rv{opacity:0;-webkit-transform:translateY(36px);transform:translateY(36px);-webkit-transition:opacity .7s,-webkit-transform .7s cubic-bezier(.2,.8,.2,1);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;-webkit-transform:none;transform:none}
+.nojs .rv{opacity:1;-webkit-transform:none;transform:none}
+.mq{background:#D65C34;color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.5px}
+.mq span{display:inline-block;padding-right:0;-webkit-animation:jalan 22s linear infinite;animation:jalan 22s linear infinite}
+.mq i{font-style:normal;opacity:.55;margin:0 14px}
+@-webkit-keyframes jalan{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-50%)}}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stats{margin-top:22px;overflow:hidden}
+.st{float:left;width:31.3%;background:#FFFCF6;border:1px solid #DED6C8;border-radius:22px;padding:16px 12px;min-height:128px}
+.st+.st{margin-left:3%}
+.st b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
+.st span{display:block;font-size:13px;color:#6E6860;margin-top:8px;line-height:1.3}
+.strip{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:12px 0 4px 12px;-webkit-scroll-snap-type:x mandatory;scroll-snap-type:x mandatory;font-size:0}
+.strip::-webkit-scrollbar{display:none}
+.strip div{display:inline-block;width:78%;height:270px;margin-right:10px;border-radius:18px;background-size:cover;background-position:center;scroll-snap-align:start}
+.swipe{font-size:12px;color:#6E6860;padding:8px 22px 0}
+.phone{background:#EDE5D6;padding:28px 0 22px;text-align:center}
+.sw{display:inline-block;position:relative;width:62%;max-width:250px;background:#1C1A18;border-radius:34px;padding:8px;box-shadow:0 16px 34px rgba(28,26,24,.2);cursor:pointer}
+.scr{position:relative;padding-top:165%;border-radius:26px;overflow:hidden;background:#fff}
+.scr img{position:absolute;left:0;top:0;width:100%;height:100%;-o-object-fit:cover;object-fit:cover;-o-object-position:top;object-position:top;opacity:0;-webkit-transition:opacity .5s;transition:opacity .5s}
+.scr img.on{opacity:1}
+.dots{margin-top:14px;font-size:0}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:4px;background:#C9BFAE;margin:0 4px;-webkit-transition:width .3s,background .3s;transition:width .3s,background .3s}
+.dots i.on{width:22px;background:#D65C34}
+.capt{font-size:13px;color:#6E6860;margin-top:8px}
+.tap{font-size:12px;color:#6E6860;margin-top:2px}
+@media (min-width:760px){
+  .strip div{width:46%;height:320px}
+  .appc{overflow:hidden}
+  .appc .phone{float:left;width:44%;padding:40px 0 30px}
+  .appc .ctx{margin-left:44%;padding:40px 34px}
+  .card:hover{-webkit-transform:translateY(-4px);transform:translateY(-4px)}
+  .card{-webkit-transition:-webkit-transform .3s;transition:transform .3s}
+  .mq{font-size:28px}
+}
 </style></head>
 <body>
 <div class="wrap"><div class="bar"><a class="brand" href="index.html"><i></i>Zidane</a><div class="menu"><a class="" href="index.html#karya">Karya</a><a class="" href="aplikasi.html">Aplikasi</a><a class="on" href="prestasi.html">Prestasi</a></div></div>
 <div class="top2"><div class="lbl">Prestasi dan perjalanan</div><div class="big">Muhammad Zidane<br>Arif Farhan</div>
 <p class="sub">Aku mulai dari dapur lewat Kono Bandung, usaha pastry dan bakery. Sekarang aku mengelola Pusat Jajanan Aa Jidun dengan lebih dari 100 penitip, dan bikin aplikasinya sendiri.</p></div>
 <div class="facts"><div class="fact"><b>100+</b><span>penitip di Pusat Jajanan Aa Jidun</span></div><div class="fact"><b>2</b><span>usaha makanan yang aku rintis</span></div><div class="fact"><b>3</b><span>aplikasi yang aku bikin</span></div></div>
-<div class="sec"><div class="lbl">Penghargaan</div></div><div class="card aw"><div class="pic" style="background-image:url(img/kono-juara.jpg)"></div><div class="ctx"><span class="medal">3</span><h3>Juara 3 Peserta Terbaik Jawa Barat</h3><p>Youth Entrepreneur Scholarship, Desember 2025. Waktu itu sebagai owner Kono Cake.</p></div></div><div class="box"><div class="row"><span class="n">&#10003;</span><div class="t"><b>Binaan Cempor Dispora Kota Bandung</b><span>Kategori pastry dan bakery, 2025</span></div></div></div>
+<div class="sec"><div class="lbl">Penghargaan</div></div><div class="card aw rv"><div class="pic" style="background-image:url(img/kono-juara.jpg)"></div><div class="ctx"><span class="medal">3</span><h3>Juara 3 Peserta Terbaik Jawa Barat</h3><p>Youth Entrepreneur Scholarship, Desember 2025. Waktu itu sebagai owner Kono Cake.</p></div></div><div class="box"><div class="row"><span class="n">&#10003;</span><div class="t"><b>Binaan Cempor Dispora Kota Bandung</b><span>Kategori pastry dan bakery, 2025</span></div></div></div>
 <div class="sec"><div class="lbl">Perjalanan</div></div><div class="box"><div class="row tli"><span class="k">SMK</span><div class="t"><b>Tata Boga</b><span>Belajar masak dan pastry, praktik kerja di Holiday Inn</span></div></div><div class="row tli"><span class="k">Rintis</span><div class="t"><b>Kono Bandung</b><span>Usaha pastry dan bakery sendiri: mochi, milk bun, cheesecuit</span></div></div><div class="row tli"><span class="k">2025</span><div class="t"><b>Binaan Cempor dan juara 3 YES Jawa Barat</b><span>Kono dibina Dispora Kota Bandung, lalu juara di tingkat provinsi</span></div></div><div class="row tli"><span class="k">2025</span><div class="t"><b>Kuliah Teknologi Pangan Unpas</b><span>Belajar ilmu pangan sambil tetap jalanin usaha</span></div></div><div class="row tli"><span class="k">Sekarang</span><div class="t"><b>Pusat Jajanan Aa Jidun</b><span>Lapak titip jual dengan 100 lebih penitip, ada cabang, dicatat lewat aplikasi buatanku</span></div></div></div>
-<div class="two"><div class="card"><div class="gal"><div class="g1" style="background-image:url(img/kono-zidane.jpg)"></div><div class="g2" style="background-image:url(img/kono-varian.jpg)"></div><div class="g3" style="background-image:url(img/kono-box.jpg)"></div></div><div class="ctx"><span class="tag d">Dari dapur</span><h3>Kono Bandung</h3><p>Usaha pastry dan bakery pertamaku: mochi, milk bun, sampai cheesecuit. Penjualannya bagus dan sempat dibina Cempor Dispora Kota Bandung. Sekarang Kono sudah selesai, dan pengalamannya aku bawa ke Pusat Jajanan Aa Jidun.</p></div></div><div class="card"><div class="gal"><div class="g1" style="background-image:url(img/zidane-lapak.jpg)"></div><div class="g2" style="background-image:url(img/lapak-kue.jpg)"></div><div class="g3" style="background-image:url(img/lapak-buah.jpg)"></div></div><div class="ctx"><span class="tag">Di lapak</span><h3>Pusat Jajanan Aa Jidun</h3><p>Lapak titip jual makanan rumahan di Pasirkoja, Bandung, sekarang sudah ada cabang.</p></div></div></div>
+<div class="two"><div class="card rv "><div class="strip"><div style="background-image:url(img/kono-zidane.jpg)"></div><div style="background-image:url(img/kono-varian.jpg)"></div><div style="background-image:url(img/kono-box.jpg)"></div></div><div class="swipe">Geser fotonya &rarr;</div><div class="ctx"><span class="tag d">Dari dapur</span><h3>Kono Bandung</h3><p>Usaha pastry dan bakery pertamaku: mochi, milk bun, sampai cheesecuit. Penjualannya bagus dan sempat dibina Cempor Dispora Kota Bandung. Sekarang Kono sudah selesai, dan pengalamannya aku bawa ke Pusat Jajanan Aa Jidun.</p></div></div><div class="card rv "><div class="strip"><div style="background-image:url(img/zidane-lapak.jpg)"></div><div style="background-image:url(img/lapak-kue.jpg)"></div><div style="background-image:url(img/lapak-buah.jpg)"></div></div><div class="swipe">Geser fotonya &rarr;</div><div class="ctx"><span class="tag">Di lapak</span><h3>Pusat Jajanan Aa Jidun</h3><p>Lapak titip jual makanan rumahan di Pasirkoja, Bandung, sekarang sudah ada cabang.</p></div></div></div>
 <div class="sec" id="kontak"><div class="lbl">Hubungi</div><p class="sub">WhatsApp kebuka dengan pesan yang tinggal kamu isi.</p></div>
 <div class="list"><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20dari%20...%20ingin%20mengundang/menawarkan%3A%0A%0ANama%20acara%20atau%20program%3A%0ATanggal%3A%0AKontak%3A">Undangan atau tawaran program<i>&#8599;</i></a><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20ada%20tawaran%20kerja%20sama.%0A%0ANama%20atau%20instansi%3A%0ADetailnya%3A">Ada tawaran kerja sama<i>&#8599;</i></a><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20salam%20kenal.%20Saya%20">Sekadar kenalan<i>&#8599;</i></a><a href="mailto:zidane@jidun.id">Email zidane@jidun.id<i>&#8599;</i></a></div></div>
 <div class="wrap"><footer>Zidane &middot; Bandung &middot; 2026</footer></div>
 <a class="fab" href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20dari%20...%20ingin%20mengundang/menawarkan%3A%0A%0ANama%20acara%20atau%20program%3A%0ATanggal%3A%0AKontak%3A"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#F2ECE0" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Chat Zidane</a>
+<script>
+(function(){
+var d=document,w=window,h=d.documentElement;h.className=h.className.replace("nojs","js");
+var rm=w.matchMedia&&w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function each(l,f){for(var i=0;i<l.length;i++)f(l[i],i);}
+/* layar HP: ganti sendiri dan bisa diketuk */
+each(d.querySelectorAll(".sw"),function(sw){
+  var im=sw.querySelectorAll("img");if(im.length<2)return;
+  var box=sw.parentNode,dots=box.querySelectorAll(".dots i"),cap=box.querySelector(".capt"),caps=(sw.getAttribute("data-cap")||"").split("|"),k=0,t;
+  function go(n){im[k].className="";if(dots[k])dots[k].className="";k=(n+im.length)%im.length;im[k].className="on";if(dots[k])dots[k].className="on";if(cap&&caps[k])cap.textContent=caps[k];}
+  function jalan(){clearInterval(t);if(!rm)t=setInterval(function(){go(k+1);},3200);}
+  sw.onclick=function(){go(k+1);jalan();};jalan();
+});
+/* muncul saat digulir + angka naik */
+function naik(el){var n=+el.getAttribute("data-n"),s=null;if(rm){el.textContent=n+"+";return;}
+  function f(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p>=1&&n>=100?"+":"");if(p<1)w.requestAnimationFrame(f);}
+  el.textContent="0";w.requestAnimationFrame(f);}
+var rv=d.querySelectorAll(".rv");
+function tampil(el){if(el.className.indexOf(" on")<0){el.className+=" on";each(el.querySelectorAll("[data-n]"),naik);}}
+if("IntersectionObserver" in w){var io=new IntersectionObserver(function(es){each(es,function(e){if(e.isIntersecting){tampil(e.target);io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});each(rv,function(el){io.observe(el);});}
+else each(rv,tampil);
+/* huruf JIDUN bergerak pelan waktu digulir */
+var nm=d.querySelector(".nmw"),pp=d.querySelector(".pp"),tick=false;
+if(nm&&!rm){w.addEventListener("scroll",function(){if(tick)return;tick=true;w.requestAnimationFrame(function(){var y=w.pageYOffset||0;if(y<900){var a="translate3d(0,"+(y*.35).toFixed(1)+"px,0)";nm.style.webkitTransform=a;nm.style.transform=a;}tick=false;});},{passive:true});}
+})();
+</script>
 </body></html>
