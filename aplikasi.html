@@ -1,196 +1,137 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jasa aplikasi usaha, Zidane</title>
-<meta name="description" content="Zidane bikin aplikasi sederhana buat usaha kecil: catat stok, kas, pesanan, dan cabang dari HP.">
-<meta name="theme-color" content="#F3F2EE">
+<meta name="description" content="Zidane bikin aplikasi sederhana buat usaha kecil: catat stok, kas, pesanan, karyawan, dan cabang dari HP.">
+<meta name="theme-color" content="#F2ECE0">
+<meta property="og:title" content="Jasa aplikasi usaha, Zidane">
+<meta property="og:description" content="Zidane bikin aplikasi sederhana buat usaha kecil: catat stok, kas, pesanan, karyawan, dan cabang dari HP.">
+<meta property="og:image" content="https://jidun.id/img/og.jpg">
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
 <style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff) format('woff');font-display:swap}
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff) format('woff');font-display:swap}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-800.woff) format('woff');font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:#F3F2EE;color:#151514;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:#F2ECE0;color:#1C1A18;font-family:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:480px;margin:0 auto;padding:0 18px 110px}
-
-/* hero collage */
-.hero{position:relative;height:270px;margin:0 -18px}
-.blob{position:absolute;right:-30px;top:120px;width:150px;height:150px;border-radius:50%;background:#2F6B4F}
-.shot{position:absolute;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(20,20,18,.13)}
-.shot img{border-radius:9px}
-.s1{width:265px;right:-10px;top:22px;-webkit-transform:rotate(4deg);transform:rotate(4deg)}
-.s2{width:230px;left:120px;top:108px;-webkit-transform:rotate(-3deg);transform:rotate(-3deg)}
-.pola{position:absolute;left:16px;top:40px;width:150px;background:#fff;border-radius:14px;padding:8px 8px 10px;box-shadow:0 10px 30px rgba(20,20,18,.16);-webkit-transform:rotate(-6deg);transform:rotate(-6deg)}
-.pola .pic{height:120px;border-radius:9px;background:#DCDAD3;position:relative;overflow:hidden}
-.pola .pic i{position:absolute;left:50%;top:26px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#C6C3BA}
-.pola .pic b{position:absolute;left:50%;top:76px;width:90px;height:70px;margin-left:-45px;border-radius:45px 45px 0 0;background:#C6C3BA}
-.pola p{font-weight:600;font-size:14px;margin-top:7px;padding-left:2px}
-
-.status{display:inline-block;background:#fff;border-radius:10px;padding:6px 12px;font-size:14px;margin-top:8px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2F6B4F;margin-right:8px;vertical-align:1px}
-h1{font-size:64px;line-height:1;font-weight:700;letter-spacing:-2.5px;margin-top:14px}
-.role{font-size:20px;font-weight:500;letter-spacing:-.3px;margin-top:10px}
-.lead{font-size:17px;color:#66655F;margin-top:8px;line-height:1.45}
-
-.acts{margin-top:22px;overflow:hidden}
-.act{float:left;width:48.5%;background:#fff;border-radius:16px;padding:16px 16px 14px}
-.act+.act{margin-left:3%}
-.act svg{display:block;margin-bottom:14px}
-.act b{display:block;font-size:17px;font-weight:600;letter-spacing:-.2px}
-.soc{margin-top:12px}
-.soc a{display:inline-block;width:44px;height:44px;border-radius:12px;background:#151514;text-align:center;padding-top:12px;margin-right:6px}
 .cl{clear:both}
-
-.h2{font-size:17px;color:#7B7A73;font-weight:500;margin:56px 0 14px}
-.card{display:block;background:#fff;border-radius:20px;overflow:hidden;margin-bottom:14px}
-.vis{position:relative;height:210px;background:#ECEAE4;overflow:hidden}
-.vis img{position:absolute;left:18px;right:18px;top:22px;width:auto;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.txt{padding:16px 18px 20px}
-.kind{font-size:13px;color:#8C8B84;font-weight:500}
-.txt h3{font-size:21px;font-weight:600;letter-spacing:-.4px;margin-top:2px}
-.txt p{color:#5E5D57;margin-top:6px;font-size:16px}
-.vis img.port{left:50%;right:auto;width:62%;margin-left:-31%;border-radius:6px}
-.vis img.award{left:50%;right:auto;top:14px;width:162px;margin-left:-81px;border-radius:10px}
-.badge{display:inline-block;margin-top:12px;background:#E7F0EA;color:#2F6B4F;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;line-height:1.35}
-.note{position:absolute;right:12px;bottom:9px;font-size:11px;color:#9C9A92}
-
-.phone{position:absolute;left:50%;top:22px;width:196px;margin-left:-98px;height:220px;border-radius:24px;background:#151514;padding:6px}
-.scr{background:#fff;border-radius:19px;height:100%;overflow:hidden;position:relative}
-.ph-top{background:#2F6B4F;color:#fff;padding:10px 10px 8px;font-size:11px;overflow:hidden}
-.ph-top i{float:right;font-style:normal;opacity:.8}
-.ph-row{padding:6px 10px;border-bottom:1px solid #EEEDE8;font-size:9.5px;white-space:nowrap;overflow:hidden}
-.ph-row span{font-weight:600}
-.ph-row em{float:right;font-style:normal;color:#7B7A73}
-.ph-tab{position:absolute;left:0;right:0;bottom:22px;border-top:1px solid #EEEDE8;padding:6px 4px;font-size:9px;color:#9C9A92;text-align:center}
-.ph-tab span{display:inline-block;width:24%}
-.ph-tab .on{color:#2F6B4F;font-weight:700}
-
-.chat{position:absolute;left:22px;right:22px;top:26px}
-.bub{background:#DCF3D9;border-radius:14px 14px 14px 4px;padding:10px 12px 18px;font-size:13px;line-height:1.45;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.bub u{text-decoration:none;background:#fff;border-radius:4px;padding:0 4px}
-.tm{position:absolute;right:10px;bottom:4px;font-size:10px;color:#7B8F78}
-.pick{margin-top:12px}
-.pick span{display:inline-block;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;margin-right:4px;color:#5E5D57}
-.pick .on{background:#151514;color:#fff}
-
-.track{position:absolute;left:40px;right:40px;top:20px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-.tk-h{font-size:12px;overflow:hidden;margin-bottom:6px}
-.tk-h i{float:right;font-style:normal;color:#8C8B84}
-.tk-s{font-size:12.5px;padding:5px 0 5px 22px;position:relative;color:#9C9A92}
-.tk-s span{position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;border:2px solid #CFCDC5}
-.tk-s.done{color:#151514}
-.tk-s.done span{background:#2F6B4F;border-color:#2F6B4F}
-.tk-s.now{color:#151514;font-weight:600}
-.tk-s.now span{border-color:#2F6B4F}
-
-.list{background:#fff;border-radius:20px;overflow:hidden}
-.list a{display:block;padding:17px 44px 17px 18px;border-top:1px solid #EEEDE8;font-size:17px;font-weight:500;position:relative}
-.list a:first-child{border-top:0}
-.list a i{position:absolute;right:18px;top:16px;font-style:normal;color:#A9A79F}
-.sub{color:#7B7A73;margin:-6px 0 14px;font-size:15px}
-footer{margin-top:40px;font-size:13px;color:#9C9A92}
-
-.fab{position:fixed;right:16px;bottom:18px;background:#151514;color:#fff;border-radius:999px;padding:10px 10px 10px 18px;font-weight:600;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.fab span{display:inline-block;width:34px;height:34px;border-radius:50%;background:#2F6B4F;text-align:center;padding-top:7px;margin-left:10px;vertical-align:middle}
-
-/* v4: one system */
-.top{margin-top:28px;height:82px}
-.ava{float:left;width:76px;height:76px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.top .status{float:left;margin:22px 0 0 12px}
-.status{display:inline-block;background:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;margin-top:0}
-h1{margin-top:22px}
-.btns{margin-top:22px}
-.btn{float:left;height:48px;line-height:48px;padding:0 20px;border-radius:14px;background:#fff;font-weight:600;font-size:16px;margin-right:8px}
-.btn.dark{background:#151514;color:#fff}
-.gh{float:left;width:48px;height:48px;border-radius:14px;background:#fff;text-align:center;padding-top:14px}
-.gh svg path{fill:#151514}
-.h2{margin:52px 0 14px}
-.vis{height:220px;background:#ECEAE4}
-.obj{position:absolute;left:50%;top:24px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(20,20,18,.10)}
-.obj img{position:static;display:block;width:100%;border-radius:0;box-shadow:none}
-.w300{width:300px;margin-left:-150px}
-.w230{width:230px;margin-left:-115px}
-.w172{width:172px;margin-left:-86px}
-.w196{width:196px;margin-left:-98px}
-.phone{background:#151514;border-radius:24px;padding:6px;height:230px;top:24px;overflow:hidden}
-.chat{padding:14px;right:auto}
-.chat .bub{box-shadow:none}
-.track{right:auto;padding:12px 14px}
-.kind{font-size:13px}
-.aw{margin-top:14px;padding-top:12px;border-top:1px solid #EEEDE8;position:relative;padding-left:40px;min-height:40px}
-.aw .md{position:absolute;left:0;top:13px;width:28px;height:28px;border-radius:50%;background:#C98A55;color:#fff;font-size:14px;font-weight:700;text-align:center;line-height:28px}
-.aw b{display:block;font-size:15px;font-weight:600}
-.aw i{display:block;font-style:normal;font-size:13.5px;color:#7B7A73}
-
-/* v5 */
-.nav{margin-top:18px;overflow:hidden}
-.nav a{float:left;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#5E5D57;margin-right:6px;background:#E9E7E1}
-.nav a.on{background:#151514;color:#fff}
-.top{margin-top:24px}
-.ava{-o-object-fit:cover;object-fit:cover}
-.h1s{font-size:40px;letter-spacing:-1.4px;line-height:1.05}
-.h1m{font-size:34px;letter-spacing:-1px;line-height:1.1}
-.big{margin-top:26px;border-radius:20px;overflow:hidden;background:#ddd;height:300px;background-size:cover;background-position:30% 40%}
-.cap{font-size:13px;color:#8C8B84;margin-top:8px}
-.facts{margin-top:18px;overflow:hidden}
-.fact{float:left;width:31.3%;background:#fff;border-radius:16px;padding:14px 12px;min-height:118px}
-.fact+.fact{margin-left:3%}
-.fact b{display:block;font-size:24px;font-weight:700;letter-spacing:-.6px;line-height:1.1}
-.fact span{display:block;font-size:13px;color:#6E6D66;margin-top:6px;line-height:1.3}
-.gal{height:220px;overflow:hidden;background:#ECEAE4;padding:10px}
-.gal div{background-size:cover;background-position:center;border-radius:10px}
-.g1{float:left;width:62%;height:200px}
-.g2,.g3{float:right;width:36%;height:96px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.bar{padding:18px 0;overflow:hidden}
+.brand{float:left;font-weight:800;font-size:17px;line-height:24px}
+.brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#D65C34;margin-right:8px;vertical-align:1px}
+.menu{float:right;line-height:24px}
+.menu a{margin-left:16px;font-size:15px;color:#6E6860}
+.menu a.on{color:#1C1A18;font-weight:800}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hi{font-size:13px;font-weight:800;letter-spacing:1.5px;color:#6E6860;margin-top:20px}
+.nm{display:block;width:100%;margin-top:8px;position:relative;fill:#1C1A18;-webkit-animation:naik .9s cubic-bezier(.2,.8,.2,1) both;animation:naik .9s cubic-bezier(.2,.8,.2,1) both}
+.pp{position:relative;z-index:2;width:126%;margin-left:-13%;margin-top:-33.4%;-webkit-animation:muncul 1.1s .25s cubic-bezier(.2,.8,.2,1) both;animation:muncul 1.1s .25s cubic-bezier(.2,.8,.2,1) both}
+.pp img{width:100%;height:auto}
+.nmw{position:relative;z-index:1}.side{position:absolute;z-index:3;top:100%;margin-top:14px;font-size:13px;line-height:1.35}
+.side b{display:block;font-weight:800}
+.side span{color:#6E6860}
+.sl{left:0}.sr{right:0;text-align:right}
+@-webkit-keyframes naik{from{opacity:0;-webkit-transform:translateY(40px)}to{opacity:1;-webkit-transform:none}}
+@keyframes naik{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@-webkit-keyframes muncul{from{opacity:0;-webkit-transform:translateY(24px)}to{opacity:1;-webkit-transform:none}}
+@keyframes muncul{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nm,.pp{-webkit-animation:none;animation:none}}
+/* panel gelap */
+.dark{background:#1C1A18;color:#F2ECE0;padding:34px 0 40px}
+.dark h1{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.3px}
+.dark p{margin-top:10px;font-size:17px;color:#D9D1C2;max-width:620px}
+.btns{margin-top:22px;overflow:hidden}
+.btn{float:left;display:block;padding:14px 22px;border-radius:999px;font-weight:800;font-size:15px;margin:0 10px 10px 0}
+.b1{background:#D65C34;color:#fff}
+.b2{border:2px solid #F2ECE0;color:#F2ECE0;padding:12px 20px}
+.chips{margin-top:12px}
+.chip{display:inline-block;border:1px solid #6E665B;color:#D9D1C2;border-radius:999px;padding:6px 13px;font-size:13px;margin:0 6px 8px 0}
+/* bagian */
+.sec{padding-top:48px}
+.lbl{font-size:13px;font-weight:800;letter-spacing:1.5px;color:#6E6860;text-transform:uppercase}
+.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:52px;line-height:1.02;letter-spacing:.3px;margin-top:6px;text-transform:uppercase}
+.sub{color:#6E6860;font-size:17px;margin-top:10px;max-width:620px}
+.card{background:#FFFCF6;border:1px solid #DED6C8;border-radius:28px;margin-top:20px;overflow:hidden}
+.ctx{padding:24px 22px 26px}
+.tag{display:inline-block;background:#D65C34;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:5px 12px}
+.tag.d{background:#1C1A18}
+.card h3{font-size:26px;line-height:1.2;font-weight:800;margin-top:12px;letter-spacing:-.3px}
+.card p{margin-top:8px;font-size:16px}
+.pts{margin-top:12px}
+.pts li{list-style:none;position:relative;padding:3px 0 3px 22px;font-size:15.5px}
+.pts li:before{content:"";position:absolute;left:3px;top:11px;width:8px;height:8px;border-radius:50%;background:#D65C34}
+.note{font-size:13px;color:#6E6860;margin-top:12px}
+.more{display:inline-block;margin-top:14px;font-weight:800;color:#D65C34}
+.cta{display:inline-block;margin-top:16px;background:#1C1A18;color:#F2ECE0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:15px}
+/* galeri foto */
+.gal{padding:12px 12px 0;overflow:hidden}
+.gal div{background-size:cover;background-position:center;border-radius:18px}
+.g1{float:left;width:62%;height:250px}
+.g2,.g3{float:right;width:36%;height:121px}
 .g3{margin-top:8px}
-.try{display:inline-block;margin-top:14px;background:#151514;color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px}
-.more{display:inline-block;margin-top:12px;color:#2F6B4F;font-weight:600;font-size:15px}
-.pts{margin-top:10px}
-.pts li{list-style:none;position:relative;padding:3px 0 3px 18px;color:#3F3E3A;font-size:15px}
-.pts li:before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:#2F6B4F}
-.lab{font-size:12px;font-weight:700;letter-spacing:.4px;color:#8C8B84;text-transform:uppercase;margin-top:14px}
-.shot2{position:absolute;left:50%;top:22px;width:190px;margin-left:-95px;border-radius:22px;background:#151514;padding:6px;height:240px;overflow:hidden}
-.shot2 img{border-radius:17px;width:100%}
-.box{background:#fff;border-radius:20px;padding:6px 18px}
-.row{padding:14px 0;border-top:1px solid #EEEDE8;overflow:hidden}
+/* HP */
+.phones{background:#EDE5D6;padding:26px 10px 0;text-align:center;font-size:0;height:340px;overflow:hidden}
+.ph{display:inline-block;vertical-align:top;width:44%;max-width:210px;margin:0 2%;background:#1C1A18;border-radius:30px;padding:7px;box-shadow:0 14px 30px rgba(28,26,24,.18)}
+.ph img{width:100%;border-radius:23px}
+.ph.one{width:52%;max-width:230px}
+.brandimg{background:#EDE5D6;padding:24px 24px 0;height:300px;overflow:hidden}
+.brandimg img{width:100%;max-width:420px;margin:0 auto;border-radius:16px 16px 0 0;box-shadow:0 14px 30px rgba(28,26,24,.14)}
+/* prestasi */
+.aw{overflow:hidden}
+.aw .pic{float:left;width:38%;height:220px;background-size:cover;background-position:center top}
+.aw .ctx{margin-left:38%}
+.medal{display:inline-block;width:34px;height:34px;border-radius:50%;background:#D65C34;color:#fff;font-weight:800;text-align:center;line-height:34px}
+.list{margin-top:16px}
+.list a{display:block;background:#FFFCF6;border:1px solid #DED6C8;border-radius:20px;padding:16px 20px;margin-top:10px;font-weight:800;font-size:16px;overflow:hidden}
+.list a i{float:right;font-style:normal;color:#D65C34}
+.box{background:#FFFCF6;border:1px solid #DED6C8;border-radius:24px;padding:4px 20px;margin-top:16px}
+.row{padding:14px 0;border-top:1px solid #EAE2D3;overflow:hidden}
 .row:first-child{border-top:0}
-.row .n{float:left;width:30px;height:30px;border-radius:50%;background:#E7F0EA;color:#2F6B4F;font-weight:700;text-align:center;line-height:30px;font-size:14px}
-.row .t{margin-left:44px}
-.row .t b{display:block;font-size:16px;font-weight:600}
-.row .t span{display:block;font-size:14.5px;color:#6E6D66;margin-top:1px}
-.tl{background:#fff;border-radius:20px;padding:8px 18px}
-.tli{position:relative;padding:14px 0 14px 74px;border-top:1px solid #EEEDE8}
-.tli:first-child{border-top:0}
-.tli i{position:absolute;left:0;top:15px;font-style:normal;font-size:13px;font-weight:700;color:#2F6B4F;width:64px}
-.tli b{display:block;font-size:16px;font-weight:600}
-.tli span{display:block;font-size:14.5px;color:#6E6D66;margin-top:2px}
-.award2{background:#fff;border-radius:20px;overflow:hidden}
-.award2 .pic{float:left;width:118px;height:132px;background-size:cover;background-position:center top}
-.award2 .tx{margin-left:118px;padding:14px 16px}
-.award2 .tx b{display:block;font-size:17px;font-weight:600;line-height:1.3}
-.award2 .tx span{display:block;font-size:14px;color:#6E6D66;margin-top:4px}
-.pill2{display:inline-block;background:#E7F0EA;color:#2F6B4F;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;margin-top:8px}
-.ext{margin-top:10px;background:#fff;border-radius:20px;padding:16px 18px}
-.ext b{display:block;font-size:16px;font-weight:600}
-.ext span{display:block;font-size:14.5px;color:#6E6D66;margin-top:2px}
+.row .n{float:left;width:32px;height:32px;border-radius:50%;background:#1C1A18;color:#F2ECE0;font-weight:800;text-align:center;line-height:32px;font-size:14px}
+.row .t{margin-left:46px}
+.row .t b{display:block;font-weight:800}
+.row .t span{display:block;color:#6E6860;font-size:15px}
+.tli .n{width:auto;min-width:32px;padding:0 10px;border-radius:999px;font-size:12px}
+.tli .t{margin-left:96px}
+.tli .k{float:left;width:84px;font-weight:800;color:#D65C34;font-size:14px;padding-top:2px}
+.facts{margin-top:18px;overflow:hidden}
+.fact{float:left;width:31.3%;background:#FFFCF6;border:1px solid #DED6C8;border-radius:20px;padding:16px 14px;min-height:124px}
+.fact+.fact{margin-left:3%}
+.fact b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1.05}
+.fact span{display:block;font-size:13px;color:#6E6860;margin-top:6px;line-height:1.3}
+.top2{padding-top:26px}
+footer{margin-top:56px;padding:26px 0 90px;border-top:1px solid #DED6C8;color:#6E6860;font-size:14px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9;background:#1C1A18;color:#F2ECE0;border-radius:999px;padding:12px 18px 12px 14px;font-weight:800;font-size:15px;box-shadow:0 10px 24px rgba(28,26,24,.25)}
+.fab svg{vertical-align:-5px;margin-right:8px}
+@media (min-width:760px){
+  .wrap{padding:0 32px}
+  .pp{width:66%;margin-left:17%}
+  .side{font-size:15px}
+  .dark h1{font-size:34px}
+  .big{font-size:76px}
+  .two{overflow:hidden}
+  .two .card{float:left;width:48.5%}
+  .two .card+.card{margin-left:3%}
+  .phones{height:420px}
+  .g1{height:300px}.g2,.g3{height:146px}
+  .hi{font-size:15px}
+}
 </style></head>
-<body><div class="wrap">
-<div class="nav"><a class="" href="index.html">Tentang</a><a class="on" href="aplikasi.html">Jasa aplikasi</a><a class="" href="prestasi.html">Prestasi</a><div class="cl"></div></div>
-<div class="top"><img class="ava" src="img/ava3.jpg" alt="Foto Zidane"><span class="status"><span class="dot"></span>Lagi terima pesanan aplikasi usaha</span><div class="cl"></div></div>
-<h1 class="h1s">Aplikasi sederhana buat usaha kecil</h1>
-<p class="lead" style="margin-top:12px">Buat usaha yang masih nyatat di buku, chat, atau Google Sheets. Aplikasinya dibuka dari HP, tanpa perlu install.</p>
-<div class="btns"><a class="btn dark" href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20ngobrol%20soal%20aplikasi%20untuk%20usaha%20saya.%0A%0ANama%3A%0AUsaha%3A%0AYang%20mau%20dirapikan%3A%0ABisa%20ngobrol%20kapan%3A">Ngobrol soal aplikasi</a><a class="btn" href="#contoh">Lihat contoh</a><div class="cl"></div></div>
-<div class="h2" id="contoh">Contoh yang sudah jalan</div><div class="card"><div class="vis"><div class="obj w196 phone"><div class="scr">
-<div class="ph-top"><b>Rekap hari ini</b><i>Sabtu</i></div>
-<div class="ph-row"><span>Risol</span><em>40 masuk · 6 sisa</em></div>
-<div class="ph-row"><span>Kue sus</span><em>25 masuk · 3 sisa</em></div>
-<div class="ph-row"><span>Bolu kukus</span><em>30 masuk · 0 sisa</em></div>
-<div class="ph-row"><span>Nasi kuning</span><em>15 masuk · 2 sisa</em></div>
-<div class="ph-tab"><span>Masuk</span><span>Sisa</span><span class="on">Rekap</span><span>Kas</span></div>
-</div></div></div><div class="txt"><div class="kind">Dipakai lapak aku sendiri</div><h3>Lapak Utama</h3><p>Aplikasi buat Pusat Jajanan Aa Jidun. Dulu semua dicatat di Google Sheets, sekarang petugas tinggal isi dari HP.</p><div class="lab">Yang dicatat</div><ul class="pts"><li>Titipan masuk dan sisa dari 100 lebih penitip</li><li>Kas harian dan pembayaran ke penitip</li><li>Akses terpisah buat pemilik, petugas, dan cabang</li></ul><div class="lab">Hasilnya</div><ul class="pts"><li>Dipakai tiap hari di lapak</li><li>Data lama dari Google Sheets pindah tanpa selisih</li></ul><p class="cap">Tampilan di atas pakai data contoh, data asli lapak dirahasiakan.</p></div></div><div class="card"><div class="vis"><div class="shot2 fr"><img src="img/chatdosen-asli.jpg" alt="Tampilan asli aplikasi Chat Dosen"></div></div><div class="txt"><div class="kind">Dipakai teman sekelas</div><h3>Chat Dosen</h3><p>Daftar mata kuliah dan dosen, plus template chat WhatsApp yang sudah sopan. Cukup isi nama dan NRP sekali.</p><a class="try" href="https://zidaneaf2.github.io/Chat-Dosen/">Coba Chat Dosen</a></div></div>
-<div class="h2">Yang bisa aku bikinin</div><div class="box"><div class="row"><span class="n">&#10003;</span><div class="t"><b>Catat stok dan titipan</b><span>Barang masuk, sisa, dan yang laku per hari</span></div></div><div class="row"><span class="n">&#10003;</span><div class="t"><b>Kas dan laporan harian</b><span>Uang masuk dan keluar, rekap siap dikirim</span></div></div><div class="row"><span class="n">&#10003;</span><div class="t"><b>Pesanan lewat WhatsApp</b><span>Pesan dan nota langsung kebuka di WA</span></div></div><div class="row"><span class="n">&#10003;</span><div class="t"><b>Akses beda tiap orang</b><span>Pemilik, karyawan, dan cabang lihat bagiannya sendiri</span></div></div></div>
-<div class="h2">Cara kerjanya</div><div class="box"><div class="row"><span class="n">1</span><div class="t"><b>Ngobrol dulu</b><span>Ceritain usahanya dan yang paling ribet sekarang</span></div></div><div class="row"><span class="n">2</span><div class="t"><b>Aku bikin contoh</b><span>Kamu lihat tampilannya dulu sebelum jadi</span></div></div><div class="row"><span class="n">3</span><div class="t"><b>Dicoba di usaha kamu</b><span>Diperbaiki bareng sampai pas</span></div></div><div class="row"><span class="n">4</span><div class="t"><b>Dipakai</b><span>Aku bantu kalau ada kendala</span></div></div></div>
-<div class="h2" id="ngobrol">Ngobrol</div><p class="sub">WhatsApp kebuka dengan pesan yang tinggal kamu isi.</p>
-<div class="list"><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20ngobrol%20soal%20aplikasi%20untuk%20usaha%20saya.%0A%0ANama%3A%0AUsaha%3A%0AYang%20mau%20dirapikan%3A%0ABisa%20ngobrol%20kapan%3A">Mau dibikinin aplikasi usaha<i>&#8599;</i></a><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20aplikasi%20usaha.%20">Tanya-tanya dulu<i>&#8599;</i></a><a href="mailto:zidane@jidun.id">Kirim email ke zidane@jidun.id<i>&#8599;</i></a></div>
-<footer>Zidane &middot; Bandung &middot; 2026</footer>
-</div>
-<a class="fab" href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20ngobrol%20soal%20aplikasi%20untuk%20usaha%20saya.%0A%0ANama%3A%0AUsaha%3A%0AYang%20mau%20dirapikan%3A%0ABisa%20ngobrol%20kapan%3A">Chat Zidane<span><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span></a>
+<body>
+<div class="wrap"><div class="bar"><a class="brand" href="index.html"><i></i>Zidane</a><div class="menu"><a class="" href="index.html#karya">Karya</a><a class="on" href="aplikasi.html">Aplikasi</a><a class="" href="prestasi.html">Prestasi</a></div></div>
+<div class="top2"><div class="lbl">Jasa aplikasi usaha</div><div class="big">Aplikasi<br>buat usaha kecil</div>
+<p class="sub">Buat usaha yang masih nyatat di buku, chat, atau Google Sheets. Aplikasinya dibuka dari HP, tanpa perlu install.</p>
+<a class="cta" href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20ngobrol%20soal%20aplikasi%20untuk%20usaha%20saya.%0A%0ANama%3A%0AUsaha%3A%0AYang%20mau%20dirapikan%3A%0ABisa%20ngobrol%20kapan%3A">Ngobrol soal aplikasi</a></div>
+<div class="sec"><div class="lbl">Contoh yang sudah jadi</div></div>
+<div class="card"><div class="phones"><div class="ph"><img src="img/app-bengkel-1.jpg" alt="Daftar pesanan di aplikasi bengkel, data contoh"></div><div class="ph"><img src="img/app-bengkel-2.jpg" alt="Halaman gaji pegawai di aplikasi bengkel, data contoh"></div></div><div class="ctx"><span class="tag">Untuk klien</span><h3>Aplikasi bengkel</h3><p>Barang pelanggan dicatat dari diterima sampai diambil, lengkap dengan foto sebelum dan sesudah.</p><ul class="pts"><li>Harga ditaksir pemilik, pelanggan setuju dulu lewat WhatsApp</li><li>Tagihan kontrabon buat pelanggan borongan</li><li>Absen, kasbon, dan gaji 30 lebih pegawai: harian, borongan, bulanan</li></ul><p class="note">Nama klien dirahasiakan. Gambar pakai data contoh.</p></div></div><div class="two"><div class="card"><div class="phones"><div class="ph"><img src="img/app-lapak-1.jpg" alt="Halaman setoran pagi di Lapak Utama, data contoh"></div><div class="ph"><img src="img/app-lapak-2.jpg" alt="Menu Lapak Utama, data contoh"></div></div><div class="ctx"><span class="tag d">Dipakai tiap hari</span><h3>Lapak Utama</h3><p>Aplikasi Pusat Jajanan Aa Jidun. Dulu semua dicatat di Google Sheets, sekarang petugas isi dari HP.</p><ul class="pts"><li>Titipan masuk dan sisa dari 100 lebih penitip</li><li>Kas harian, pembayaran penitip, dan laporan pusat dan cabang</li><li>PIN terpisah buat pemilik, petugas, dan cabang</li></ul><p class="note">Gambar pakai data contoh, data asli lapak dirahasiakan.</p></div></div><div class="card"><div class="phones"><div class="ph one"><img src="img/chatdosen-asli.jpg" alt="Tampilan asli aplikasi Chat Dosen"></div></div><div class="ctx"><span class="tag d">Dipakai teman sekelas</span><h3>Chat Dosen</h3><p>Daftar mata kuliah dan dosen, plus template chat WhatsApp yang sudah sopan. Cukup isi nama dan NRP sekali.</p><a class="cta" href="https://zidaneaf2.github.io/Chat-Dosen/">Coba Chat Dosen</a></div></div></div>
+<div class="sec"><div class="lbl">Yang bisa aku bikinin</div></div><div class="box"><div class="row"><span class="n">&#10003;</span><div class="t"><b>Catat stok dan titipan</b><span>Barang masuk, sisa, dan yang laku per hari</span></div></div><div class="row"><span class="n">&#10003;</span><div class="t"><b>Kas dan laporan harian</b><span>Uang masuk dan keluar, rekap siap dikirim</span></div></div><div class="row"><span class="n">&#10003;</span><div class="t"><b>Pesanan dan kabar lewat WhatsApp</b><span>Pesan, nota, dan kabar ke pelanggan langsung kebuka di WA</span></div></div><div class="row"><span class="n">&#10003;</span><div class="t"><b>Absen dan gaji karyawan</b><span>Harian, borongan, atau bulanan, plus kasbon</span></div></div><div class="row"><span class="n">&#10003;</span><div class="t"><b>Akses beda tiap orang</b><span>Pemilik, karyawan, dan cabang lihat bagiannya sendiri</span></div></div></div>
+<div class="sec"><div class="lbl">Cara kerjanya</div></div><div class="box"><div class="row"><span class="n">1</span><div class="t"><b>Ngobrol dulu</b><span>Ceritain usahanya dan yang paling ribet sekarang</span></div></div><div class="row"><span class="n">2</span><div class="t"><b>Aku bikin contoh</b><span>Kamu lihat tampilannya dulu sebelum jadi</span></div></div><div class="row"><span class="n">3</span><div class="t"><b>Dicoba di usaha kamu</b><span>Diperbaiki bareng sampai pas</span></div></div><div class="row"><span class="n">4</span><div class="t"><b>Dipakai</b><span>Aku bantu kalau ada kendala</span></div></div></div>
+<div class="sec" id="kontak"><div class="lbl">Ngobrol</div><p class="sub">WhatsApp kebuka dengan pesan yang tinggal kamu isi.</p></div>
+<div class="list"><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20ngobrol%20soal%20aplikasi%20untuk%20usaha%20saya.%0A%0ANama%3A%0AUsaha%3A%0AYang%20mau%20dirapikan%3A%0ABisa%20ngobrol%20kapan%3A">Mau dibikinin aplikasi usaha<i>&#8599;</i></a><a href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20aplikasi%20usaha.%20">Tanya-tanya dulu<i>&#8599;</i></a><a href="mailto:zidane@jidun.id">Email zidane@jidun.id<i>&#8599;</i></a></div></div>
+<div class="wrap"><footer>Zidane &middot; Bandung &middot; 2026</footer></div>
+<a class="fab" href="https://wa.me/62882000600012?text=Halo%20Zidane%2C%20saya%20mau%20ngobrol%20soal%20aplikasi%20untuk%20usaha%20saya.%0A%0ANama%3A%0AUsaha%3A%0AYang%20mau%20dirapikan%3A%0ABisa%20ngobrol%20kapan%3A"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#F2ECE0" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Chat Zidane</a>
 </body></html>
