@@ -28,7 +28,7 @@ img{display:block;max-width:100%}
 .hi{position:relative;font-size:13px;font-weight:800;letter-spacing:2px;color:#6E6860;text-transform:uppercase}
 .hi i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2E9E5B;margin-right:8px;box-shadow:0 0 0 4px rgba(46,158,91,.18)}
 /* panggung: kartu gelap, foto keluar dari atasnya */
-.stage{position:relative;margin-top:96px;height:330px}
+.stage{position:relative;margin-top:40px;height:330px}
 .card{position:absolute;left:0;right:0;bottom:0;height:270px;border-radius:30px;background:#1C1A18;
  box-shadow:0 30px 60px -20px rgba(28,26,24,.45),0 2px 0 rgba(255,255,255,.06) inset;overflow:hidden}
 .card:before{content:"";position:absolute;inset:0;left:0;top:0;right:0;bottom:0;background:radial-gradient(circle at 50% 120%,rgba(214,92,52,.55),rgba(214,92,52,0) 60%)}
@@ -38,8 +38,9 @@ img{display:block;max-width:100%}
 .ph{position:absolute;left:50%;bottom:0;width:330px;margin-left:-165px;z-index:3;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
 .ph img{width:100%;height:auto;-webkit-filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 /* chip mengambang */
-.chip{position:absolute;z-index:5;background:rgba(255,252,246,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;padding:9px 13px 9px 11px;
- box-shadow:0 14px 30px -8px rgba(28,26,24,.30),0 1px 0 #fff inset;font-size:12px;line-height:1.25;white-space:nowrap}
+.chip{position:absolute;z-index:5;font-size:12px;line-height:1.25;white-space:nowrap}
+.chip .bob{overflow:hidden;background:rgba(255,252,246,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;padding:9px 14px 9px 11px;box-shadow:0 14px 30px -8px rgba(28,26,24,.30),0 1px 0 #fff inset}
+.chip .t{overflow:hidden}
 .chip b{display:block;font-size:14px;font-weight:800}
 .chip i{float:left;width:30px;height:30px;border-radius:10px;margin:1px 9px 0 0}
 .c1{left:0;top:40px}.c1 i{background:#D65C34}
@@ -86,7 +87,7 @@ img{display:block;max-width:100%}
  .stage{height:520px;margin-top:70px}.card{height:420px;border-radius:40px}.mq{font-size:260px;top:30px}
  .ph{width:520px;margin-left:-260px}
  .c1{left:40px;top:120px}.c2{right:40px;top:200px}.c3{left:auto;right:130px;bottom:-26px}
- .chip{font-size:14px;padding:12px 18px 12px 13px;border-radius:22px}.chip b{font-size:17px}.chip i{width:38px;height:38px;border-radius:12px}
+ .chip{font-size:14px}.chip .bob{padding:12px 18px 12px 13px;border-radius:22px}.chip b{font-size:17px}.chip i{width:38px;height:38px;border-radius:12px}
  .h{font-size:78px;letter-spacing:-3px;max-width:900px}.p{font-size:19px}
  .big{font-size:72px;letter-spacing:-3px}
  .sc{top:110px}.si{overflow:hidden}.sim{float:left;width:52%;height:420px}.st{margin-left:52%;padding:46px 40px}.st h3{font-size:40px}.pk{float:left;width:52%;height:420px;padding:60px 40px}
@@ -101,9 +102,9 @@ img{display:block;max-width:100%}
   <div class="stage" id="stage">
    <div class="card"><div class="mq" aria-hidden="true"><span>JIDUN</span><span>JIDUN</span><span>JIDUN</span><span>JIDUN</span></div></div>
    <div class="ph" id="ph"><img src="../../img/hero-zidane.png" alt="Zidane memegang kue" width="900" height="900"></div>
-   <div class="chip c1" data-d=".10"><div class="bob"><i></i><b>Pusat Jajanan</b>100+ penitip</div></div>
-   <div class="chip c2" data-d=".18"><div class="bob"><i></i><b>Lapak Utama</b>aplikasi buatanku</div></div>
-   <div class="chip c3" data-d=".06"><div class="bob"><i></i><b>Juara 3</b>YES Jawa Barat</div></div>
+   <div class="chip c1" data-d=".10"><div class="bob"><i></i><div class="t"><b>Pusat Jajanan</b>100+ penitip</div></div></div>
+   <div class="chip c2" data-d=".18"><div class="bob"><i></i><div class="t"><b>Lapak Utama</b>aplikasi buatanku</div></div></div>
+   <div class="chip c3" data-d=".06"><div class="bob"><i></i><div class="t"><b>Juara 3</b>YES Jawa Barat</div></div></div>
   </div>
   <h1 class="h" id="h"><span>Pangan,</span> <span>usaha,</span> <span>dan</span> <span><em>aplikasi.</em></span></h1>
   <p class="p">Mahasiswa Teknologi Pangan yang ngurus lapak titip jual dan bikin aplikasinya sendiri.</p>
