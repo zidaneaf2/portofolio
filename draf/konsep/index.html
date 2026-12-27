@@ -130,8 +130,9 @@ img{display:block;max-width:100%}
 (function(){
 var w=window,d=document,rm=w.matchMedia&&w.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function tf(el,v){el.style.webkitTransform=v;el.style.transform=v;}
+var cap=/[?&]y=(\d+)/.exec(location.search);if(cap){rm=rm||false;setTimeout(function(){w.scrollTo(0,+cap[1]);},50);}
 var hs=d.querySelectorAll("#h span"),i;
-for(i=0;i<hs.length;i++){(function(el,k){setTimeout(function(){el.className="on";},rm?0:250+k*110);})(hs[i],i);}
+for(i=0;i<hs.length;i++){(function(el,k){setTimeout(function(){el.className="on";},(rm||cap)?0:250+k*110);})(hs[i],i);}
 if(rm)return;
 var ph=d.getElementById("ph"),chips=d.querySelectorAll(".chip"),sc=d.querySelectorAll(".sc"),tick=false;
 function run(){
