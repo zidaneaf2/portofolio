@@ -309,6 +309,32 @@ body{padding-top:76px}
 }
 @media (prefers-reduced-motion:reduce){.hx .glow,.mq2,.fc .bob,.hxp{-webkit-animation:none!important;animation:none!important}.hh span{opacity:1;-webkit-transform:none;transform:none;-webkit-transition:none;transition:none}}
 @media (max-width:380px){.menu a{margin-left:10px;font-size:14px}.lgs{margin-left:10px}}
+
+/* galeri aplikasi yang digeser */
+.nojs .card.gt{display:block}
+.gw{position:relative;margin-top:4px}
+.gs{overflow-x:scroll;overflow-y:hidden;-webkit-overflow-scrolling:touch;white-space:nowrap;font-size:0;padding:14px 0 46px;margin-bottom:-26px;outline:0;scrollbar-width:none;
+ -webkit-scroll-snap-type:mandatory;-webkit-scroll-snap-destination:50% 50%;-webkit-scroll-snap-type:x mandatory;scroll-snap-type:x mandatory}
+.gs::-webkit-scrollbar{display:none}
+.ge,.gi{display:inline-block;vertical-align:top}.ge{width:22%;height:1px}
+.gi{width:56%;-webkit-scroll-snap-coordinate:50% 50%;scroll-snap-align:center;scroll-snap-stop:always}
+.gp{padding:0 5px;will-change:transform,opacity}
+.gp .sw{display:block;width:auto;max-width:none;padding:8px;border-radius:38px}.gp .scr{border-radius:30px}
+.gs:focus-visible .gi.on .sw{outline:3px solid #D65C34;outline-offset:5px}
+.gd{text-align:center;font-size:0;position:relative}
+.gd button{border:0;background:none;padding:12px 4px;margin:0;cursor:pointer}
+.gd i{display:block;width:8px;height:8px;border-radius:4px;background:#C9BFAE;-webkit-transition:width .3s,background .3s;transition:width .3s,background .3s}.gd .on i{width:22px;background:#D65C34}
+.gtk{font-size:12px;color:#6E6860;text-align:center;margin:0 0 6px}
+.gk{min-height:206px;margin-top:4px}
+.card.gt{display:none;position:relative;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;margin:0;-webkit-animation:gm .35s;animation:gm .35s}.card.gt.on{display:block}.card.gt:hover{-webkit-transform:none;transform:none}
+.gt h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:32px;line-height:1.1;letter-spacing:.3px;text-transform:uppercase}
+.gn{float:right;font-size:14px;font-weight:800;line-height:26px}
+.ga{display:none}
+@-webkit-keyframes gm{from{opacity:0}to{opacity:1}}@keyframes gm{from{opacity:0}to{opacity:1}}
+@media (max-width:759px) and (max-height:700px){.gi{width:42%}.ge{width:29%}.gp .sw{border-radius:33px;padding:7px}.gp .scr{border-radius:26px}}
+@media (min-width:760px){.gi{width:290px}.ge{width:calc(50% - 145px)}.gp{padding:0 12px}.gk{max-width:520px;margin-left:auto;margin-right:auto;min-height:220px}.gh{text-align:center}.gh .sub{margin-left:auto;margin-right:auto}
+ .ga{display:block;position:absolute;z-index:3;top:44%;width:48px;height:48px;border-radius:24px;border:0;background:#1C1A18;color:#F2ECE0;font:800 20px/48px Archivo,Arial,sans-serif;text-align:center;cursor:pointer;padding:0;left:50%;margin-left:-230px}.ga.nx{margin-left:182px}.ga[disabled]{opacity:.25;cursor:default}}
+@media (prefers-reduced-motion:reduce){.card.gt{-webkit-animation:none;animation:none}}
 </style></head>
 <body>
 <div class="wrap"><div class="bar"><a class="brand" href="index.html"><i></i>Zidane</a><span class="lgs"><a href="../prestasi.html" hreflang="id" lang="id">ID</a><b>EN</b></span><div class="menu"><a class="" href="index.html#karya">Work</a><a class="" href="aplikasi.html">Apps</a><a class="on" href="prestasi.html">Awards</a></div></div>
@@ -341,7 +367,7 @@ if(sh){sh.querySelector(".bd").onclick=tutup;sh.querySelector(".x").onclick=tutu
   d.addEventListener("keydown",function(e){if((e.keyCode||e.which)==27)tutup();});}
 each(d.querySelectorAll(".card.tp"),function(c){c.addEventListener("click",function(e){var t=e.target;while(t&&t!=c){if(t.tagName=="A")return;t=t.parentNode;}buka(c);});});
 /* layar HP: ganti sendiri dan bisa diketuk */
-each(d.querySelectorAll(".sw"),function(sw){
+each(d.querySelectorAll(".phone .sw"),function(sw){
   var im=sw.querySelectorAll("img");if(im.length<2)return;
   var box=sw.parentNode,dots=box.querySelectorAll(".dots i"),cap=box.querySelector(".capt"),caps=(sw.getAttribute("data-cap")||"").split("|"),k=0,t;
   function go(n){im[k].className="";if(dots[k])dots[k].className="";k=(n+im.length)%im.length;im[k].className="on";if(dots[k])dots[k].className="on";if(cap&&caps[k])cap.textContent=caps[k];}
