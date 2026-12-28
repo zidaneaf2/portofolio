@@ -289,6 +289,12 @@ body{padding-top:76px}
 @-webkit-keyframes geser2{to{-webkit-transform:translate3d(-50%,0,0)}}@keyframes geser2{to{transform:translate3d(-50%,0,0)}}
 @-webkit-keyframes naikturun{from{-webkit-transform:translate3d(0,-6px,0)}to{-webkit-transform:translate3d(0,8px,0)}}@keyframes naikturun{from{transform:translate3d(0,-6px,0)}to{transform:translate3d(0,8px,0)}}
 @-webkit-keyframes ngambang{to{-webkit-transform:translate3d(60px,40px,0)}}@keyframes ngambang{to{transform:translate3d(60px,40px,0)}}
+/* muka bersih di HP (28 Des): kartu kecil di bawah muka, foto tidak tembus huruf JIDUN */
+@-webkit-keyframes naik2{from{-webkit-transform:translate3d(0,24px,0)}to{-webkit-transform:translate3d(0,0,0)}}@keyframes naik2{from{transform:translate3d(0,24px,0)}to{transform:translate3d(0,0,0)}}
+.scard{z-index:1;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.hxp{-webkit-animation-name:naik2;animation-name:naik2}
+.f1{top:150px}.f2{top:208px}
+@media (max-width:359px){.f3{display:none}}
 @media (max-height:700px) and (max-width:759px){.stage{height:280px}.scard{height:230px}.hxp{width:280px;margin-left:-140px}.mq2{font-size:128px}}
 @media (min-width:760px){
  body{padding-top:84px}.bar{padding:14px 22px}.hx{margin-top:-84px;padding-top:84px}
@@ -387,7 +393,7 @@ if(rm)return;
 var ph=d.querySelector(".hxp"),fc=d.querySelectorAll(".fc"),sc=d.querySelectorAll(".sc"),dims=[],tick=false;
 for(i=0;i<sc.length;i++){var c=sc[i].querySelector(".card");if(!c)continue;var dm=d.createElement("div");dm.className="dim";c.appendChild(dm);dims.push([c,dm]);}
 function run(){var y=w.pageYOffset||0,vh=w.innerHeight;
- if(ph&&y<1000){tf(ph,"translate3d(0,"+(-y*.12).toFixed(1)+"px,0)");for(var k=0;k<fc.length;k++)tf(fc[k],"translate3d(0,"+(-y*(.2+k*.12)).toFixed(1)+"px,0)");}
+ if(ph&&y<1000){tf(ph,"translate3d(0,"+(-y*.12).toFixed(1)+"px,0)");for(var k=0;k<fc.length;k++)tf(fc[k],"translate3d(0,"+(-y*(.14+k*.06)).toFixed(1)+"px,0)");}
  for(var j=0;j<dims.length-1;j++){var nx=sc[j+1].getBoundingClientRect().top,top=sc[j].getBoundingClientRect().top;
   var p=Math.max(0,Math.min(1,(vh-nx)/Math.max(1,vh-top)));tf(dims[j][0],"scale("+(1-p*.07).toFixed(4)+")");dims[j][1].style.opacity=(p*.32).toFixed(3);}
  tick=false;}
