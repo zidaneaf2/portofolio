@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>uji</title><style>body{margin:0;background:#222;font:12px monospace;color:#fff;white-space:nowrap}canvas{display:inline-block;background:#333}pre{white-space:pre-wrap;margin:4px}</style><div id="b"></div><pre id="l">mulai</pre><script src="lapak3d.js?v=1"></script><script>
+var q=new URLSearchParams(location.search),V=(q.get("v")||"0").split(";"),w=+(q.get("w")||390),h=+(q.get("h")||844),n=0,l=document.getElementById("l");
+function log(s){l.textContent+="\n"+s}
+function satu(i){if(i>=V.length){log("BERES");return}var a=V[i].split(","),c=document.createElement("canvas");c.style.width=w+"px";c.style.height=h+"px";document.getElementById("b").appendChild(c);
+var t0=performance.now(),o={dasar:"",paksa:true,simpan:true,tetap:true,batas:+(q.get("d")||1),gagal:function(e){log("GAGAL "+e);satu(i+1)},siap:function(p){p.waktu(+a[0]);if(a[1])p.langsung(1,+a[1]);log("siap "+(performance.now()-t0|0)+"ms "+JSON.stringify(p.mutu()));
+ if(q.get("fps")){setTimeout(function(){log(JSON.stringify(p.mutu()));satu(i+1)},8000)}else setTimeout(function(){p.jalan(false);satu(i+1)},900)}};
+if(a.length>4)o.kam=a.slice(1).map(Number);Lapak3D(c,o)}satu(0)</script>
