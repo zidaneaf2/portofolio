@@ -445,7 +445,7 @@ body{padding-top:76px}
 </style></head>
 <body>
 <div class="wrap"><div class="bar"><a class="brand" href="index.html"><i></i>Jidun</a><span class="lgs"><b>ID</b><a href="en/lapak.html" hreflang="en" lang="en">EN</a></span><div class="menu"><a class="on" href="index.html#karya">Karya</a><a class="" href="aplikasi.html">Aplikasi</a><a class="" href="prestasi.html">Prestasi</a></div></div></div>
-<div class="pg" id="pg"><picture><source media="(orientation:landscape)" srcset="../../img/lapak3d/subuh-l.jpg"><img class="fo on" data-d="../../img/lapak3d/" src="../../img/lapak3d/subuh.jpg" alt="Gambar 3D lapak Pusat Jajanan Aa Jidun waktu subuh, tenda biru dengan lampu menyala"></picture><img class="fo" alt=""><img class="fo" alt=""><img class="fo" alt="">
+<div class="pg" id="pg"><picture><source media="(orientation:landscape)" srcset="../../img/lapak3d/subuh-l.jpg?v=2"><img class="fo on" data-d="../../img/lapak3d/" src="../../img/lapak3d/subuh.jpg?v=2" alt="Gambar 3D lapak Pusat Jajanan Aa Jidun waktu subuh, tenda biru dengan lampu menyala"></picture><img class="fo" alt=""><img class="fo" alt=""><img class="fo" alt="">
 <canvas id="pcv" aria-hidden="true"></canvas>
 <div class="pbk"><h1><img src="../../img/logo-pusat-besar.png" alt="Pusat Jajanan Aa Jidun" width="1000" height="584"></h1><p>Lapak titip jual makanan rumahan di Pasirkoja, Bandung</p></div>
 <button class="pet" id="pet" type="button" data-m="Masuk ke etalase" data-k="Kembali ke depan">Masuk ke etalase</button><button class="p3d" id="p3d" type="button">Putar versi 3D</button>
@@ -532,7 +532,7 @@ var cv=id("pcv"),sl=id("psl"),pl=id("ppl"),et=id("pet"),b3=id("p3d"),fo=pg.query
 var q=location.search,rm=!!(w.matchMedia&&w.matchMedia("(prefers-reduced-motion: reduce)").matches),kn=navigator.connection||{},hemat=!!kn.saveData||/2g/.test(kn.effectiveType||"")||(navigator.deviceMemory&&navigator.deviceMemory<2)||navigator.hardwareConcurrency===1;
 var T=0,main=false,api=null,et1=false,sudah=false,tampak=true,lebar=w.innerWidth>w.innerHeight,das=fo[0].getAttribute("data-d"),tk=null,sentuh=false;
 function kls(e,k,on){var a=e.getAttribute("class")||"",c=(" "+a+" ").replace(" "+k+" "," ");c=(on?c+k:c).replace(/^\s+|\s+$/g,"").replace(/\s+/g," ");if(c!==a)e.setAttribute("class",c)}
-function foto(i){var e=fo[i];if(!e.getAttribute("src"))e.src=das+["subuh","pagi","siang","etalase"][i]+(lebar?"-l":"")+".jpg";for(var k=0;k<fo.length;k++)kls(fo[k],"on",k===i||(k===0&&i>0&&!fo[i].complete))}
+function foto(i){var e=fo[i];if(!e.getAttribute("src"))e.src=das+["subuh","pagi","siang","etalase"][i]+(lebar?"-l":"")+".jpg?v=2";for(var k=0;k<fo.length;k++)kls(fo[k],"on",k===i||(k===0&&i>0&&!fo[i].complete))}
 function gambar(){var i=T<.42?0:T<1.42?1:2,k;sl.value=Math.round(T*100);sl.setAttribute("aria-valuetext",bt[i].textContent);for(k=0;k<jd.length;k++)kls(jd[k],"on",k===(et1?3:i));kls(pg,"jl2",T>.12||et1);if(api)api.waktu(T);else foto(et1?3:i);var dk=id("pdk");if(api&&!dk.x){dk.x=dk.innerHTML;dk.innerHTML=dk.getAttribute("data-g")}else if(!api&&dk.x){dk.innerHTML=dk.x;dk.x=""}
  kls(ic[0],"on",!main&&T<1.99);kls(ic[1],"on",main);kls(ic[2],"on",!main&&T>=1.99);pl.setAttribute("aria-label",pl.getAttribute(main?"data-b":"data-a"))}
 function maju(dt){if(!main)return;var j=T-Math.round(T);T+=dt*.15*(1-.62*Math.exp(-j*j/.018));if(T>=2){T=2;main=false}gambar()}
@@ -549,8 +549,8 @@ else{cv.addEventListener("touchstart",function(e){mulai(e.touches[0])},{passive:
 function cek(){var r=pg.getBoundingClientRect(),v=r.bottom>60&&r.top<w.innerHeight&&!d.hidden;if(v!==tampak){tampak=v;if(api)api.jalan(v)}}
 w.addEventListener("scroll",cek,{passive:true});d.addEventListener("visibilitychange",cek);
 function turun(){api=null;kls(pg,"tiga",false);gambar();if(main){lalu=0;w.requestAnimationFrame(rf)}}
-function tiga(paksa){kls(b3,"on",false);var s=d.createElement("script");s.src=das+"lapak3d.js?v=1";s.onerror=function(){turun()};s.onload=function(){try{
- var a=w.Lapak3D(cv,{dasar:das,versi:"1",paksa:paksa,batas:2,bawah:function(){return kt.offsetHeight},tiap:maju,gagal:function(){turun()},lambat:function(){if(a)a.tutup();turun()},
+function tiga(paksa){kls(b3,"on",false);var s=d.createElement("script");s.src=das+"lapak3d.js?v=2";s.onerror=function(){turun()};s.onload=function(){try{
+ var a=w.Lapak3D(cv,{dasar:das,versi:"2",paksa:paksa,batas:2,bawah:function(){return kt.offsetHeight},tiap:maju,gagal:function(){turun()},lambat:function(){if(a)a.tutup();turun()},
  siap:function(p){api=p;p.waktu(T);if(et1)p.etalase(true);kls(pg,"tiga",true);if(!tampak)p.jalan(false);w.lapak3d=p;if(/\/draf\//.test(location.pathname)){var uk=d.createElement("div");uk.style.cssText="position:absolute;z-index:6;left:16px;bottom:290px;font:700 12px/18px Archivo,Arial,sans-serif;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:12px";pg.appendChild(uk);setInterval(function(){if(api){var m=api.mutu();uk.innerHTML=Math.round(m.fps)+" gambar/detik, "+m.px}},1000)}if(!sudah&&!rm)setTimeout(function(){if(!sudah&&api)setel(true)},1500);gambar()}})}catch(e){turun()}};d.body.appendChild(s)}
 b3.onclick=function(){tiga(true)};
 gambar();
