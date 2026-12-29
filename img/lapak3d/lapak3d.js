@@ -127,14 +127,14 @@ function sat(a){var l=Math.sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2])||1;return [a[0]/l
 function sil(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
 function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
 /* [waktu, posisi, arah pandang, fov] : potret, lalu lanskap */
-var KP=[[0,[-1.5,-4.8,1.55],[.44,1.3,1.84],58],[.45,[-.95,-4.6,1.8],[.58,1.9,1.60],58],[.95,[.44,-3.85,1.95],[.58,2.6,1.42],58],[1.25,[.22,-1.75,1.84],[.66,3.0,1.0],58],[1.6,[.62,-.95,1.87],[.60,3.0,.82],58],[2,[.86,-.42,1.90],[.44,3.0,.66],60]],
+var KP=[[0,[-1.5,-4.8,1.55],[.44,1.3,1.78],58],[.45,[-.95,-4.6,1.8],[.58,1.9,1.62],58],[.95,[.44,-3.9,1.95],[.60,2.6,1.50],58],[1.25,[.22,-1.75,1.84],[.66,3.0,1.0],58],[1.6,[.62,-.95,1.87],[.60,3.0,.82],58],[2,[.86,-.42,1.90],[.44,3.0,.66],60]],
  KL=[[0,[-3.0,-3.9,1.55],[.6,1.8,1.42],46],[.45,[-1.9,-4.6,1.8],[.8,2.2,1.45],46],[.95,[-.3,-4.0,2.0],[.8,2.6,1.42],46],[1.25,[-.5,-1.9,1.86],[.72,2.8,1.05],48],[1.6,[.3,-1.0,1.87],[.62,2.8,.9],50],[2,[.8,-.5,1.90],[.45,2.8,.8],52]];
 function kunci(K,t){var i=0;while(i<K.length-2&&t>K[i+1][0])i++;function f(j){return K[Math.max(0,Math.min(K.length-1,j))]}
  var a=f(i),b=f(i+1),u=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));function h(g){var p0=g(f(i-1)),p1=g(a),p2=g(b),p3=g(f(i+2)),d=b[0]-a[0],m1=(p2-p0)/((b[0]-f(i-1)[0])||1)*d,m2=(p3-p1)/((f(i+2)[0]-a[0])||1)*d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*p1+(u3-2*u2+u)*m1+(-2*u3+3*u2)*p2+(u3-u2)*m2}
  var r=[];[0,1,2].forEach(function(k){r.push(h(function(q){return q[1][k]}))});[0,1,2].forEach(function(k){r.push(h(function(q){return q[2][k]}))});r.push(h(function(q){return q[3]}));return r}
 var kam={};
 function kamera(t){
- var fb=op.bawah&&W/H<1?Math.min(.5,op.bawah()/H):0,as=W/(H*(1-fb)),ls=Math.max(0,Math.min(1,(as-.62)/.6)),a=kunci(KP,T),b=kunci(KL,T),q=a.map(function(v,i){return v+(b[i]-v)*ls}),e=E*E*(3-2*E),y=Ey,z=1.18+.10*Math.sin(y*1.1),
+ var pt=op.bawah&&W/H<1,fb=pt?Math.min(.45,op.bawah()/H):0,ft=pt?78/H:0,sk=1-fb-ft,as=W/(H*sk),pk=pt?Math.max(1,as/.66):1,ge=fb-ft-(pk-1)*.24*(1-E),ls=pt?0:Math.max(0,Math.min(1,(as-.62)/.6)),a=kunci(KP,T),b=kunci(KL,T),q=a.map(function(v,i){return v+(b[i]-v)*ls}),e=E*E*(3-2*E),y=Ey,z=1.18+.10*Math.sin(y*1.1),
   m=[.60+.10*Math.sin(y*.9),y-.62,z+.10,.66+.05*Math.sin(y*.9+.6),y+.42,.80,as>1?46:56];
  if(op.kam)q=op.kam.slice();var l=e>0?.34*Math.sin(Math.PI*e):0;
  q=q.map(function(v,i){return v+(m[i]-v)*e});q[2]+=l*.5;
@@ -142,9 +142,9 @@ function kamera(t){
  if(jalan&&!op.kam){yy+=.012*Math.sin(t*.31);pp+=.006*Math.sin(t*.43)}
  /* putar kamera mengelilingi titik pandang */var pv=[p[0]+d[0]*.62,p[1]+d[1]*.62,p[2]+d[2]*.62],u=[p[0]-pv[0],p[1]-pv[1],p[2]-pv[2]],c=Math.cos(yy),s=Math.sin(yy);u=[u[0]*c-u[1]*s,u[0]*s+u[1]*c,u[2]+pp*r*.6];d=[d[0]*c-d[1]*s,d[0]*s+d[1]*c,d[2]-pp*r*.9];
  p=[pv[0]+u[0],pv[1]+u[1],Math.max(.5,pv[2]+u[2])];
- var f=sat(d),x=sat(sil(f,[0,0,1])),yv=sil(x,f),n=e>.3?.06:.15,fr=130,g=1/Math.tan(q[6]*Math.PI/360);
- var V=new Float32Array([x[0],yv[0],-f[0],0,x[1],yv[1],-f[1],0,x[2],yv[2],-f[2],0,-dot(x,p),-dot(yv,p),dot(f,p),1]),Q=new Float32Array([g/as,0,0,0,0,g*(1-fb),0,0,0,-fb,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0]);
- var ty=1/(g*(1-fb));kam={M:p,V:kali(Q,V),X:x,Y:yv,Z:f,L:[f[0]-yv[0]*fb*ty,f[1]-yv[1]*fb*ty,f[2]-yv[2]*fb*ty],tx:as/g,ty:ty}}
+ var f=sat(d),x=sat(sil(f,[0,0,1])),yv=sil(x,f),n=e>.3?.06:.15,fr=130,g=1/Math.tan(q[6]*Math.PI/360)*pk;
+ var V=new Float32Array([x[0],yv[0],-f[0],0,x[1],yv[1],-f[1],0,x[2],yv[2],-f[2],0,-dot(x,p),-dot(yv,p),dot(f,p),1]),Q=new Float32Array([g/as,0,0,0,0,g*sk,0,0,0,-ge,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0]);
+ var ty=1/(g*sk);kam={M:p,V:kali(Q,V),X:x,Y:yv,Z:f,L:[f[0]-yv[0]*ge*ty,f[1]-yv[1]*ge*ty,f[2]-yv[2]*ge*ty],tx:as/g,ty:ty}}
 /* ---------- gambar */
 function campur(a,b,c,w){return [0,1,2].map(function(k){return a[k]*w[0]+b[k]*w[1]+c[k]*w[2]})}
 function pakai(n,w,t){var p=P[n],u=p.u;gl.useProgram(p.p);gl.uniformMatrix4fv(u.V,false,kam.V);
@@ -195,7 +195,7 @@ function putar(ms){if(mati)return;requestAnimationFrame(putar);if(!jalan&&!cepat
  E+=((mauE?1:0)-E)*(1-Math.exp(-dt/420));if(E<.002&&!mauE)E=0;if(E>.998&&mauE)E=1;
  if(E>.5){Ey+=vy*dt/1000;vy*=Math.exp(-dt/500);if(api.luncur)Ey+=dt/1000*.22*api.luncur;if(Ey>5.6){Ey=5.6;api.luncur=-1}if(Ey<.25){Ey=.25;if(api.luncur<0)api.luncur=1}}
  ukuran();bingkai(ms);cepat=false;if(lalu){ukur.push(ms-lalu);if(ukur.length>=45){var s=ukur.slice().sort(function(a,b){return a-b}),md=s[22];fps=1000/(ukur.reduce(function(a,b){return a+b},0)/ukur.length);ukur=[];
-  if(!op.tetap){if(md>23&&rasio>.5){rasio=Math.max(.5,rasio*(md>40?.7:.84));turun++}else if(md>60&&rasio<=.5){op.lambat&&op.lambat(fps)}else if(md<17.5&&rasio<1&&turun<3){rasio=Math.min(1,rasio*1.12)}}}}
+  if(!op.tetap){var hem=md>31&&md<36&&s[40]<39; /* mode hemat daya iPhone: dibatasi 30, bukan berat */if(md>23&&!hem&&rasio>.5){rasio=Math.max(.5,rasio*(md>40?.7:.84));turun++}else if(md>60&&rasio<=.5){op.lambat&&op.lambat(fps)}else if(md<17.5&&rasio<1&&turun<3){rasio=Math.min(1,rasio*1.12)}}}}
  lalu=ms}
 batas=op.batas||2;
 cv.addEventListener("webglcontextlost",function(e){e.preventDefault();mati=true;op.gagal("konteks")});
