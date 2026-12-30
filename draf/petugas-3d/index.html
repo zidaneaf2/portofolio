@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Contoh petugas 3D, Pusat Jajanan Aa Jidun</title>
+<style>
+@font-face{font-family:Archivo;font-weight:400;src:url(../../fonts/archivo-400.woff) format("woff")}
+@font-face{font-family:Archivo;font-weight:800;src:url(../../fonts/archivo-800.woff) format("woff")}
+@font-face{font-family:Anton;src:url(../../fonts/anton.woff) format("woff")}
+*{box-sizing:border-box;margin:0}
+body{font-family:Archivo,Arial,sans-serif;background:#fff;color:#1C1A18;-webkit-text-size-adjust:100%}
+.w{max-width:560px;margin:0 auto;padding-bottom:56px}
+.v{position:relative;background:#1440B0;padding-top:125%}
+.v video{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.v button{position:absolute;right:14px;bottom:14px;border:0;border-radius:999px;background:#fff;color:#1C1A18;font:800 16px/24px Archivo,Arial,sans-serif;padding:12px 20px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:38px;line-height:1.12;margin:28px 20px 6px}
+p{font-size:17px;line-height:1.45;margin:0 20px}
+figure{margin:28px 20px 0}
+figure img{display:block;width:100%;height:auto;border-radius:18px}
+figcaption{font-size:17px;line-height:1.45;padding-top:10px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="v"><video id="v" src="petugas.mp4" poster="awal.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><button id="b" type="button" hidden>Putar</button></div>
+<h1>Tiga petugas lapak</h1>
+<p>Orangnya beda-beda, yang sama cuma apron merahnya. Ini contoh buat dinilai dulu, lapaknya belum versi akhir.</p>
+<figure><img src="cowok.jpg" width="640" height="800" loading="lazy" alt="Petugas cowok rambut pendek berapron merah melambaikan tangan"><figcaption>Cowok yang antar dan nata jajanan</figcaption></figure>
+<figure><img src="cewek.jpg" width="640" height="800" loading="lazy" alt="Petugas cewek rambut diikat berapron merah memberikan kotak buah ke pembeli"><figcaption>Cewek yang ngelayanin pembeli</figcaption></figure>
+<figure><img src="ibu.jpg" width="640" height="800" loading="lazy" alt="Ibu berkerudung berapron merah mencatat titipan"><figcaption>Ibu yang nyatat titipan</figcaption></figure>
+</div>
+<script>
+// Mode daya rendah di iPhone menolak putar otomatis: tampilkan tombol Putar.
+var v=document.getElementById("v"),b=document.getElementById("b");
+function s(){b.hidden=!v.paused}
+v.addEventListener("play",s);v.addEventListener("pause",s);
+b.onclick=function(){v.play()};v.onclick=function(){v.paused?v.play():v.pause()};
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}
+setTimeout(s,1500);
+</script>
+</body>
+</html>
