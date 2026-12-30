@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hitung kurva standar spektrofotometri</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1b2433;background:#fff;-webkit-text-size-adjust:100%}
+.w{max-width:640px;margin:0 auto;padding:28px 18px 72px}
+h1{font-size:27px;line-height:1.2;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.3;margin:40px 0 4px}
+p.k{color:#566176;font-size:15px}
+.brs{display:-webkit-flex;display:flex;margin-top:16px}
+.brs>*+*{margin-left:10px}
+button{font:inherit;font-weight:600;min-height:46px;padding:0 16px;border-radius:8px;border:1px solid #b9c2d0;background:#fff;color:#1b2433;cursor:pointer;-webkit-appearance:none;appearance:none}
+button.u{background:#1b2433;border-color:#1b2433;color:#fff}
+button:focus,input:focus{outline:3px solid #9dbdeb;outline-offset:1px}
+label{display:block;font-weight:600;margin-top:18px}
+label+small,.kol small{display:block;color:#566176;font-size:14px;line-height:1.4}
+input{font:inherit;width:100%;min-height:46px;padding:0 12px;border:1px solid #8a95a8;border-radius:8px;background:#fff;color:inherit;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+label+small+input{margin-top:6px}
+input.x{border:2px solid #b3261e}
+.kol,.brt{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.kol{margin-top:16px;-webkit-align-items:flex-start;align-items:flex-start}
+.kol b{display:block}
+.kol>div,.brt>input{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;margin-right:10px}
+.brt{margin-top:8px}
+.no{width:22px;color:#566176;font-size:14px;-webkit-flex:none;flex:none}
+.hps{width:44px;padding:0;border-color:transparent;color:#566176;font-size:20px;font-weight:400;-webkit-flex:none;flex:none}
+.kol .hps{visibility:hidden}
+#tambah{margin-top:10px}
+.psn{margin-top:12px;padding:12px 14px;border-radius:8px;font-size:15px;background:#fff3d6;color:#4d3800}
+.psn.m{background:#fde8e6;color:#7a1610}
+.nil{margin-top:14px}
+.nil dt{color:#566176;font-size:15px}
+.nil dd{margin:0 0 14px;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.nil dd small{display:block;font-size:14px;line-height:1.4;font-weight:400;color:#566176}
+.nil dd.bsr{font-size:36px;line-height:1.2;letter-spacing:-.02em}
+svg{display:block;width:100%;height:auto;margin-top:8px}
+svg text{font-size:12px;fill:#465066}
+.ket{font-size:14px;color:#465066}
+.ket span{margin-right:16px;white-space:nowrap}
+.ket i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#2a5fa8;margin-right:6px}
+.ket i.s{background:#c2186b;border-radius:0;-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.ket i.g{height:2px;width:18px;border-radius:0;vertical-align:4px}
+#cara h3{font-size:16px;margin:26px 0 4px}
+#cara .b{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:5px 0;font-variant-numeric:tabular-nums}
+#cara .b.a{font-weight:700}
+#cara .b.l{white-space:normal}
+#cara p{font-size:15px;color:#566176}
+.f{display:inline-block;vertical-align:middle;text-align:center;margin:0 3px}
+.f>span{display:block;padding:1px 5px}
+.f>.d{border-top:1.5px solid #1b2433}
+s{text-decoration-color:#c2186b;-webkit-text-decoration-color:#c2186b}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:5px 10px 5px 0;text-align:right;border-bottom:1px solid #d9dee7}
+tr:last-child td{font-weight:700;border-bottom:0;border-top:1.5px solid #1b2433}
+#salin{margin-top:22px;width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Hitung kurva standar spektrofotometri</h1>
+<p class="k" style="margin-top:8px">Isi angka dari praktikum, lalu geser ke bawah. Grafik, persamaan, dan kadarnya langsung keluar.</p>
+<div class="brs"><button type="button" class="u" id="contoh">Isi contoh</button><button type="button" id="kosong">Kosongkan</button></div>
+
+<h2>1. Larutan standar</h2>
+<p class="k">Larutan yang konsentrasinya sudah diketahui, dipakai sebagai patokan.</p>
+<div class="kol"><span class="no"></span>
+<div><b>Konsentrasi (ppm)</b><small>Kepekatan tiap larutan</small></div>
+<div><b>Absorbansi</b><small>Angka yang muncul di layar alat</small></div>
+<button type="button" class="hps" tabindex="-1" aria-hidden="true"></button></div>
+<div id="baris"></div>
+<button type="button" id="tambah">Tambah standar</button>
+
+<h2>2. Sampel</h2>
+<p class="k">Larutan yang mau dicari kadarnya.</p>
+<label for="ys">Absorbansi sampel</label><small>Angka di layar alat waktu sampelnya diukur</small>
+<input id="ys" inputmode="decimal" autocomplete="off">
+<label for="zat">Nama zat yang dicari</label><small>Boleh dikosongkan, misalnya mangan</small>
+<input id="zat" autocomplete="off" maxlength="40">
+
+<h2>3. Persen kadar</h2>
+<p class="k">Kosongkan kalau cuma butuh ppm. Angkanya ada di prosedur praktikum.</p>
+<label for="w">Berat sampel (gram)</label><small>Hasil timbangan sampel sebelum dilarutkan</small>
+<input id="w" inputmode="decimal" autocomplete="off">
+<label for="v">Volume larutan sampel (mL)</label><small>Ukuran labu tempat sampel dilarutkan sampai tanda batas</small>
+<input id="v" inputmode="decimal" autocomplete="off">
+<label for="fp">Faktor pengenceran</label><small>Volume akhir dibagi volume yang diambil. Diambil 10 mL lalu dijadikan 100 mL berarti 10. Kosongkan kalau tidak diencerkan lagi.</small>
+<input id="fp" inputmode="decimal" autocomplete="off">
+
+<h2>Hasil</h2>
+<div id="pesan" aria-live="polite"></div>
+<dl class="nil" id="nilai"></dl>
+<div id="grafik"></div>
+<div id="blokcara" hidden>
+<h2>Cara hitungnya</h2>
+<p class="k">Tinggal disalin ke laprak. Geser ke samping kalau barisnya kepotong.</p>
+<div id="cara"></div>
+<button type="button" class="u" id="salin">Salin cara hitungnya</button>
+</div>
+</div>
+<script>
+// ES5 saja: harus jalan di Safari lama.
+function angka(s) {
+  s = String(s).replace(/\s/g, '').replace(',', '.');
+  if (s === '') return null;
+  return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN;
+}
+// + 1e-12 supaya angka 5 di belakang dibulatkan ke atas seperti hitungan tangan.
+function bulat(n, p) { return Number((n * (1 + 1e-12)).toPrecision(p)); }
+function tulis(n, p) {
+  var s = String(bulat(n, p || 10));
+  if (s.indexOf('e-') > 0) s = bulat(n, p || 10).toFixed(15).replace(/0+$/, '');
+  return s.replace('.', ',').replace('-', '\u2212');
+}
+function aman(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+// a dan b dibulatkan 5 angka penting lalu dipakai terus, supaya cocok kalau dicek pakai kalkulator.
+function regresi(t) {
+  var r = { n: t.length, x: 0, y: 0, xy: 0, xx: 0, yy: 0 }, i, d, maks = 0, e;
+  for (i = 0; i < t.length; i++) {
+    r.x += t[i].x; r.y += t[i].y; r.xy += t[i].x * t[i].y;
+    r.xx += t[i].x * t[i].x; r.yy += t[i].y * t[i].y;
+    if (Math.abs(t[i].y) > maks) maks = Math.abs(t[i].y);
+  }
+  r.atas = r.n * r.xy - r.x * r.y;
+  r.bx = r.n * r.xx - r.x * r.x;
+  r.by = r.n * r.yy - r.y * r.y;
+  if (r.bx <= 1e-12 * r.n * r.xx) return null;
+  d = r.atas / r.bx;
+  r.a = Math.abs(r.atas) <= 1e-12 * r.n * (Math.abs(r.xy) + 1e-300) ? 0 : bulat(d, 5);
+  r.b0 = (r.y - r.a * r.x) / r.n;
+  r.b = Math.abs(r.b0) < 1e-9 * maks ? 0 : bulat(r.b0, 5);
+  r.r2 = r.by <= 1e-12 * r.n * r.yy ? null : Math.round(r.atas * r.atas / (r.bx * r.by) * 1e4) / 1e4;
+  r.jauh = null;
+  for (i = 0, d = -1; i < t.length; i++) {
+    e = Math.abs(t[i].y - r.a * t[i].x - r.b);
+    if (e > d) { d = e; r.jauh = t[i]; }
+  }
+  return r;
+}
+function sampel(r, y) { return bulat((y - r.b) / r.a, 5); }
+function persen(x, v, fp, w) {
+  var h = { L: v / 1000, mg: w * 1000 };
+  h.zat = bulat(x * h.L * fp, 5);
+  h.p = bulat(h.zat / h.mg * 100, 4);
+  return h;
+}
+
+function pec(a, b) { return '<span class="f"><span>' + a + '</span><span class="d">' + b + '</span></span>'; }
+function brs(s, akhir) { return '<div class="b' + (akhir ? ' a' : '') + '">' + s + '</div>'; }
+function kur(n) { return n < 0 ? '(' + tulis(n) + ')' : tulis(n); }
+function kwd(n) { return (n < 0 ? kur(n) : tulis(n)) + '\u00b2'; }
+function pers(r) {
+  return 'y = ' + tulis(r.a) + 'x' + (r.b === 0 ? '' : (r.b < 0 ? ' \u2212 ' : ' + ') + tulis(Math.abs(r.b)));
+}
+function langkah(t, r, d) {
+  var h = '', i, x, y, k, q;
+  h += '<h3>Data standar</h3><div class="b"><table><tr><th>x (ppm)</th><th>y (abs)</th><th>x\u00b7y</th><th>x\u00b2</th><th>y\u00b2</th></tr>';
+  for (i = 0; i < t.length; i++) {
+    x = t[i].x; y = t[i].y;
+    h += '<tr><td>' + tulis(x) + '</td><td>' + tulis(y) + '</td><td>' + tulis(x * y) + '</td><td>' + tulis(x * x) + '</td><td>' + tulis(y * y) + '</td></tr>';
+  }
+  h += '<tr><td>\u03a3 ' + tulis(r.x) + '</td><td>' + tulis(r.y) + '</td><td>' + tulis(r.xy) + '</td><td>' + tulis(r.xx) + '</td><td>' + tulis(r.yy) + '</td></tr></table></div>';
+  h += brs('n = ' + r.n + ' titik');
+
+  h += '<h3>Kemiringan garis (a)</h3>';
+  h += brs('a = ' + pec('n\u00b7\u03a3xy \u2212 \u03a3x\u00b7\u03a3y', 'n\u00b7\u03a3x\u00b2 \u2212 (\u03a3x)\u00b2'));
+  h += brs('a = ' + pec(r.n + ' \u00d7 ' + kur(r.xy) + ' \u2212 ' + kur(r.x) + ' \u00d7 ' + kur(r.y), r.n + ' \u00d7 ' + tulis(r.xx) + ' \u2212 ' + kwd(r.x)));
+  h += brs('a = ' + pec(tulis(r.n * r.xy) + ' \u2212 ' + kur(r.x * r.y), tulis(r.n * r.xx) + ' \u2212 ' + tulis(r.x * r.x)));
+  h += brs('a = ' + pec(tulis(r.atas), tulis(r.bx)));
+  h += brs('a = ' + tulis(r.a), 1);
+
+  h += '<h3>Titik potong (b)</h3>';
+  h += brs('b = ' + pec('\u03a3y \u2212 a\u00b7\u03a3x', 'n'));
+  h += brs('b = ' + pec(tulis(r.y) + ' \u2212 ' + kur(r.a) + ' \u00d7 ' + kur(r.x), r.n));
+  h += brs('b = ' + pec(tulis(r.y) + ' \u2212 ' + kur(r.a * r.x), r.n));
+  h += brs('b = ' + pec(tulis(r.b === 0 ? 0 : r.y - r.a * r.x), r.n));
+  h += brs('b = ' + tulis(r.b), 1);
+
+  h += '<h3>Persamaan garis</h3>' + brs('y = ax + b') + brs(pers(r), 1);
+
+  if (r.r2 !== null) {
+    h += '<h3>Kelurusan garis (R\u00b2)</h3>';
+    h += brs('R\u00b2 = ' + pec('(n\u00b7\u03a3xy \u2212 \u03a3x\u00b7\u03a3y)\u00b2', '[n\u00b7\u03a3x\u00b2 \u2212 (\u03a3x)\u00b2] \u00d7 [n\u00b7\u03a3y\u00b2 \u2212 (\u03a3y)\u00b2]'));
+    h += brs('R\u00b2 = ' + pec(kwd(r.atas), tulis(r.bx) + ' \u00d7 [' + r.n + ' \u00d7 ' + tulis(r.yy) + ' \u2212 ' + kwd(r.y) + ']'));
+    h += brs('R\u00b2 = ' + pec(tulis(r.atas * r.atas), tulis(r.bx) + ' \u00d7 ' + tulis(r.by)));
+    h += brs('R\u00b2 = ' + pec(tulis(r.atas * r.atas), tulis(r.bx * r.by)));
+    h += brs('R\u00b2 = ' + r.r2.toFixed(4).replace('.', ','), 1);
+  }
+  if (d.x === undefined) return h;
+
+  k = d.zat ? ' ' + aman(d.zat) : '';
+  h += '<h3>Konsentrasi' + (k || ' zat') + ' di larutan yang diukur</h3>';
+  h += '<p>Absorbansi sampel ' + tulis(d.y) + ' dimasukkan sebagai y</p>';
+  h += brs(pers(r));
+  h += brs(pers(r).replace('y', tulis(d.y)));
+  if (r.b !== 0) {
+    h += brs(tulis(d.y) + (r.b < 0 ? ' + ' : ' \u2212 ') + tulis(Math.abs(r.b)) + ' = ' + tulis(r.a) + 'x');
+    h += brs(tulis(d.y - r.b) + ' = ' + tulis(r.a) + 'x');
+  }
+  h += brs('x = ' + pec(tulis(d.y - r.b), tulis(r.a)));
+  h += brs('x = ' + tulis(d.x) + ' ppm', 1);
+  if (!d.p) return h;
+
+  q = d.p;
+  h += '<h3>Persen' + (k || ' zat') + ' di sampel</h3><p>1 ppm = 1 mg/L, jadi volume diubah ke liter dan berat ke miligram</p>';
+  h += brs('Volume = ' + pec(tulis(d.v) + ' <s>mL</s>', '1000 <s>mL</s>/L') + ' = ' + tulis(q.L) + ' L');
+  h += brs('Berat sampel = ' + tulis(d.w) + ' <s>g</s> \u00d7 1000 mg/<s>g</s> = ' + tulis(q.mg) + ' mg');
+  h += '<div class="b l">Berat' + (k || ' zat') + ' = konsentrasi \u00d7 volume \u00d7 faktor pengenceran</div>';
+  h += brs('Berat' + (k || ' zat') + ' = ' + pec(tulis(d.x) + ' mg', '<s>L</s>') + ' \u00d7 ' + tulis(q.L) + ' <s>L</s> \u00d7 ' + tulis(d.fp));
+  h += brs('Berat' + (k || ' zat') + ' = ' + tulis(q.zat) + ' mg', 1);
+  h += brs('% kadar = ' + pec('berat' + (k || ' zat'), 'berat sampel') + ' \u00d7 100%');
+  h += brs('% kadar = ' + pec(tulis(q.zat) + ' <s>mg</s>', tulis(q.mg) + ' <s>mg</s>') + ' \u00d7 100%');
+  h += brs('% kadar = ' + tulis(q.p) + '%', 1);
+  return h;
+}
+function polos(h) {
+  return h.replace(/<span class="f"><span>(.*?)<\/span><span class="d">(.*?)<\/span><\/span>/g, function (m, a, b) {
+    function k(s) { s = s.replace(/<[^>]+>/g, ''); return /[ +\u2212]/.test(s) && !/^\S+ (mg|mL)$|^\([^()]*\)\u00b2$/.test(s) ? '(' + s + ')' : s; }
+    return b === '<s>L</s>' ? k(a) + '/L' : k(a) + ' / ' + k(b);
+  }).replace(/<h3>/g, '\n').replace(/<\/t[dh]><t[dh]>/g, '\t').replace(/<\/(h3|p|div|tr)>/g, '\n')
+    .replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '');
+}
+
+function rapi(maks) { // jarak garis skala: 1, 2, atau 5 kali pangkat 10
+  var p = Math.pow(10, Math.floor(Math.log(maks / 5) / Math.LN10)), k = maks / 5 / p;
+  return p * (k <= 1 ? 1 : k <= 2 ? 2 : k <= 5 ? 5 : 10);
+}
+function gambar(t, r, d) {
+  var W = 360, H = 270, L = 46, R = 14, T = 14, B = 42, i, xm = 0, ym = 0, sx, sy, h, n, y0 = 0;
+  for (i = 0; i < t.length; i++) { xm = Math.max(xm, t[i].x); ym = Math.max(ym, t[i].y); y0 = Math.min(y0, t[i].y); }
+  if (d.x > 0) { xm = Math.max(xm, d.x); ym = Math.max(ym, d.y); }
+  ym = Math.max(ym, r.a * xm + r.b); y0 = Math.min(y0, r.b);
+  if (!(xm > 0) || !(ym > 0)) return '';
+  sx = rapi(xm); sy = rapi(ym);
+  xm = Math.ceil(xm / sx + 0.15) * sx; ym = Math.ceil(ym / sy + 0.05) * sy;
+  y0 = y0 < -0.02 * ym ? Math.floor(y0 / sy) * sy : Math.min(0, y0);
+  function X(v) { return (L + v / xm * (W - L - R)).toFixed(1); }
+  function Y(v) { return (H - B - (v - y0) / (ym - y0) * (H - T - B)).toFixed(1); }
+  h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik absorbansi terhadap konsentrasi, garis ' + pers(r) + '">';
+  for (i = Math.ceil(y0 / sy - 1e-9); i * sy <= ym * 1.0001; i++) {
+    n = i * sy;
+    h += '<path d="M' + L + ' ' + Y(n) + 'H' + (W - R) + '" stroke="' + (i === 0 ? '#8a95a8' : '#e3e7ee') + '"/><text x="' + (L - 7) + '" y="' + (Y(n) * 1 + 4) + '" text-anchor="end">' + tulis(n, 6) + '</text>';
+  }
+  for (i = 0; i * sx <= xm * 1.0001; i++) h += '<text x="' + X(i * sx) + '" y="' + (H - B + 17) + '" text-anchor="middle">' + tulis(i * sx, 6) + '</text>';
+  h += '<text x="' + (L + W - R) / 2 + '" y="' + (H - 5) + '" text-anchor="middle">Konsentrasi (ppm)</text>';
+  h += '<text transform="translate(11 ' + (H - B + T) / 2 + ') rotate(-90)" text-anchor="middle">Absorbansi</text>';
+  n = r.a > 0 ? Math.min(xm * 0.97, (ym - r.b) / r.a) : xm * 0.97; // garis tidak keluar dari bidang grafik
+  h += '<path d="M' + X(0) + ' ' + Y(r.b) + 'L' + X(n) + ' ' + Y(r.a * n + r.b) + '" stroke="#2a5fa8" stroke-width="2" fill="none"/>';
+  for (i = 0; i < t.length; i++) h += '<circle cx="' + X(t[i].x) + '" cy="' + Y(t[i].y) + '" r="5" fill="#2a5fa8" stroke="#fff" stroke-width="2"><title>' + tulis(t[i].x) + ' ppm, absorbansi ' + tulis(t[i].y) + '</title></circle>';
+  if (d.x > 0) {
+    h += '<path d="M' + L + ' ' + Y(d.y) + 'H' + X(d.x) + 'V' + Y(Math.max(0, y0)) + '" stroke="#c2186b" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>';
+    h += '<path transform="translate(' + X(d.x) + ' ' + Y(d.y) + ')" d="M0-7L7 0L0 7L-7 0Z" fill="#c2186b" stroke="#fff" stroke-width="2"/>';
+  }
+  h += '</svg><p class="ket"><span><i></i>Standar</span><span><i class="g"></i>Garis persamaan</span>' + (d.x > 0 ? '<span><i class="s"></i>Sampel</span>' : '') + '</p>';
+  return h;
+}
+
+// Semua keputusan ada di sini, tanpa menyentuh halaman, jadi bisa dites.
+function olah(isi) {
+  var t = [], psn = [], salah = {}, i, x, y, r, d = { zat: isi.zat.replace(/^\s+|\s+$/g, '') }, lo, hi, ada, kurang;
+  function p(s, merah) { psn.push({ s: s, m: !!merah }); }
+  function baca(k, min) {
+    var n = angka(isi[k]);
+    if (n !== null && !(n >= min)) { salah[k] = 1; return NaN; }
+    return n;
+  }
+  for (i = 0; i < isi.std.length; i++) {
+    x = angka(isi.std[i][0]); y = angka(isi.std[i][1]);
+    if (x === null && y === null) continue;
+    if (x !== x || x < 0) salah['x' + i] = 1;
+    if (y !== y) salah['y' + i] = 1;
+    if (x === null || y === null) p('Standar nomor ' + (i + 1) + ' baru terisi sebagian, jadi belum ikut dihitung.');
+    else if (!salah['x' + i] && !salah['y' + i]) t.push({ x: x, y: y });
+  }
+  d.y = baca('ys', -Infinity); d.w = baca('w', 1e-12); d.v = baca('v', 1e-12); d.fp = baca('fp', 1);
+  for (i in salah) { p('Kotak yang merah belum bisa dibaca. Isi angka saja, misalnya 0,215.' + (salah.fp ? ' Faktor pengenceran paling kecil 1.' : '') + (salah.w || salah.v ? ' Berat dan volume harus lebih dari 0.' : ''), 1); break; }
+  r = t.length > 1 ? regresi(t) : null;
+  if (!r) {
+    if (t.length > 1) p('Konsentrasi standarnya sama semua, jadi garisnya belum bisa dibuat.', 1);
+    return { t: t, r: null, d: d, psn: psn, salah: salah };
+  }
+  if (r.r2 === null || r.a <= 0) p('Absorbansinya tidak naik waktu konsentrasinya naik. Cek lagi, mungkin ada angka yang tertukar.', 1);
+  else if (t.length === 2) p('Baru 2 titik standar, jadi R\u00b2 pasti 1 dan belum berarti apa-apa. Tambah minimal 1 lagi.');
+  else if (r.r2 < 0.99) p('Titik standarnya belum cukup lurus. R\u00b2 ' + r.r2.toFixed(4).replace('.', ',') + ', biasanya diminta minimal 0,99. Titik yang paling jauh dari garis ada di ' + tulis(r.jauh.x) + ' ppm, coba cek angkanya dulu.');
+  if (d.y !== null && d.y === d.y && r.a > 0 && r.r2 !== null) {
+    d.x = sampel(r, d.y);
+    lo = hi = t[0].y;
+    for (i = 1; i < t.length; i++) { lo = Math.min(lo, t[i].y); hi = Math.max(hi, t[i].y); }
+    if (d.x < 0) p('Konsentrasi sampelnya jadi minus, artinya absorbansinya terlalu kecil untuk kurva ini. Cek angka sampel atau blankonya.', 1);
+    else if (d.y > hi) p('Absorbansi sampel lebih tinggi dari standar paling pekat (' + tulis(hi) + '). Hasilnya kurang bisa dipercaya, biasanya sampel diencerkan lalu diukur lagi.');
+    else if (d.y < lo) p('Absorbansi sampel lebih rendah dari standar paling encer (' + tulis(lo) + '). Hasilnya kurang bisa dipercaya, biasanya ditambah standar yang lebih encer.');
+    ada = d.w !== null || d.v !== null || d.fp !== null;
+    kurang = [];
+    if (d.w === null) kurang.push('berat sampel');
+    if (d.v === null) kurang.push('volume larutan sampel');
+    if (ada && kurang.length) p('Persen kadar belum bisa dihitung, isi dulu ' + kurang.join(' dan ') + '.');
+    if (d.fp === null) d.fp = 1;
+    if (d.w > 0 && d.v > 0 && d.fp >= 1 && d.x >= 0) {
+      d.p = persen(d.x, d.v, d.fp, d.w);
+      if (d.p.p > 100) p('Kadarnya lebih dari 100%, itu tidak mungkin. Cek lagi berat, volume, dan faktor pengencerannya.', 1);
+    }
+  }
+  return { t: t, r: r, d: d, psn: psn, salah: salah };
+}
+
+if (typeof document !== 'undefined') (function () {
+  var KUNCI = 'spektro-1', LAIN = ['ys', 'zat', 'w', 'v', 'fp'], cara = '';
+  function el(i) { return document.getElementById(i); }
+  function baris(x, y) {
+    var b = document.createElement('div');
+    b.className = 'brt';
+    b.innerHTML = '<span class="no"></span><input inputmode="decimal" autocomplete="off"><input inputmode="decimal" autocomplete="off"><button type="button" class="hps">\u00d7</button>';
+    b.children[1].value = x || ''; b.children[2].value = y || '';
+    b.children[3].onclick = function () { b.parentNode.removeChild(b); hitung(); };
+    el('baris').appendChild(b);
+    return b;
+  }
+  function isi() {
+    var o = { std: [] }, c = el('baris').children, i;
+    for (i = 0; i < c.length; i++) o.std.push([c[i].children[1].value, c[i].children[2].value]);
+    for (i = 0; i < LAIN.length; i++) o[LAIN[i]] = el(LAIN[i]).value;
+    return o;
+  }
+  function pasang(o) {
+    var i;
+    el('baris').innerHTML = '';
+    for (i = 0; i < o.std.length; i++) baris(o.std[i][0], o.std[i][1]);
+    for (i = 0; i < LAIN.length; i++) el(LAIN[i]).value = o[LAIN[i]] || '';
+    hitung();
+  }
+  function tanda(e, s) { e.className = s ? 'x' : ''; e.setAttribute('aria-invalid', s ? 'true' : 'false'); }
+  function hitung() {
+    var o = isi(), h = olah(o), c = el('baris').children, i, s = '';
+    for (i = 0; i < c.length; i++) {
+      c[i].children[0].innerHTML = i + 1;
+      c[i].children[1].setAttribute('aria-label', 'Konsentrasi standar ' + (i + 1) + ' dalam ppm');
+      c[i].children[2].setAttribute('aria-label', 'Absorbansi standar ' + (i + 1));
+      c[i].children[3].setAttribute('aria-label', 'Hapus standar ' + (i + 1));
+      tanda(c[i].children[1], h.salah['x' + i]); tanda(c[i].children[2], h.salah['y' + i]);
+    }
+    for (i = 0; i < LAIN.length; i++) tanda(el(LAIN[i]), h.salah[LAIN[i]]);
+    for (i = 0; i < h.psn.length; i++) s += '<div class="psn' + (h.psn[i].m ? ' m' : '') + '">' + h.psn[i].s + '</div>';
+    if (!h.r && !s) s = '<p class="k">Isi minimal 2 larutan standar dulu, nanti hasilnya muncul di sini.</p>';
+    if (el('pesan').innerHTML !== s) el('pesan').innerHTML = s;
+    s = '';
+    if (h.r) {
+      if (h.d.p) s += '<dt>Kadar ' + (aman(h.d.zat) || 'zat') + ' di sampel</dt><dd class="bsr">' + tulis(h.d.p.p) + '%</dd>';
+      if (h.d.x !== undefined) s += '<dt>Konsentrasi ' + (aman(h.d.zat) || 'zat') + ' di larutan yang diukur</dt><dd' + (h.d.p ? '' : ' class="bsr"') + '>' + tulis(h.d.x) + ' ppm</dd>';
+      s += '<dt>Persamaan garis</dt><dd>' + pers(h.r) + '<small>y itu absorbansi, x itu konsentrasi</small></dd>';
+      if (h.r.r2 !== null) s += '<dt>R\u00b2</dt><dd>' + h.r.r2.toFixed(4).replace('.', ',') + '<small>Makin dekat ke 1, titik standarnya makin lurus</small></dd>';
+    }
+    el('nilai').innerHTML = s;
+    el('grafik').innerHTML = h.r ? gambar(h.t, h.r, h.d) : '';
+    el('blokcara').hidden = !h.r;
+    cara = h.r ? langkah(h.t, h.r, h.d) : '';
+    el('cara').innerHTML = cara;
+    try { localStorage.setItem(KUNCI, JSON.stringify(o)); } catch (e) {}
+  }
+  function terisi() {
+    var o = isi(), i, s = '';
+    for (i = 0; i < o.std.length; i++) s += o.std[i].join('');
+    for (i = 0; i < LAIN.length; i++) s += o[LAIN[i]];
+    return s !== '';
+  }
+  var KOSONG = { std: [['', ''], ['', ''], ['', ''], ['', ''], ['', '']] };
+  el('contoh').onclick = function () {
+    if (terisi() && !confirm('Angka yang sudah diisi akan diganti contoh. Lanjut?')) return;
+    pasang({ std: [['0,2', '0,215'], ['0,4', '0,424'], ['0,6', '0,685'], ['0,8', '0,826'], ['1', '0,976']], ys: '0,510', zat: 'mangan' });
+  };
+  el('kosong').onclick = function () {
+    if (terisi() && confirm('Semua angka yang sudah diisi akan dihapus. Lanjut?')) pasang(KOSONG);
+  };
+  el('tambah').onclick = function () { var b = baris(); hitung(); b.children[1].focus(); };
+  document.addEventListener('input', hitung);
+  el('salin').onclick = function () {
+    var b = this, a = document.createElement('textarea'), ok = false;
+    a.value = polos(cara); a.setAttribute('readonly', '');
+    a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(a); a.focus(); a.select(); a.setSelectionRange(0, a.value.length);
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(a);
+    b.innerHTML = ok ? 'Sudah disalin' : 'Belum bisa disalin, blok teksnya manual';
+    setTimeout(function () { b.innerHTML = 'Salin cara hitungnya'; }, 2500);
+  };
+  var lama = null;
+  try { lama = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) {}
+  pasang(lama && lama.std ? lama : KOSONG);
+})();
+</script>
+</body>
+</html>
